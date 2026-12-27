@@ -1,0 +1,225 @@
+{
+  "format": "keywake-edge-cases-v1",
+  "tool": {
+    "name": "keywake",
+    "version": "0.1.0"
+  },
+  "partitions": 6,
+  "probe_calls": 64,
+  "drivers": {
+    "keywake": "0.1.0",
+    "java": {
+      "backend": "java",
+      "jdk": "21.0.13.1",
+      "kafka_clients": "3.9.2"
+    },
+    "native": {
+      "backend": "librdkafka",
+      "version": "2.16.0"
+    },
+    "node": {
+      "backend": "kafkajs",
+      "kafkajs": "2.2.4",
+      "node": "v22.24.0"
+    },
+    "python_kafka": {
+      "backend": "kafka-python",
+      "version": "3.0.13"
+    }
+  },
+  "rows": [
+    {
+      "impl": "java.default",
+      "label": "Apache Kafka Java client 3.9.2 DefaultPartitioner (keyed path)",
+      "backend": "java",
+      "partitions": 6,
+      "non_empty_key": 3,
+      "empty_key": 3,
+      "null_key": null,
+      "probes": {
+        "calls_each": 0,
+        "note": "not probed: DefaultPartitioner routes null serialized keys to StickyPartitionCache (a producer-level rotating cache); the driver reports indeterminate without starting a producer"
+      }
+    },
+    {
+      "impl": "kafkajs.default",
+      "label": "KafkaJS 2.2.4 DefaultPartitioner (Java-compatible, default since 2.0.0)",
+      "backend": "node",
+      "partitions": 6,
+      "non_empty_key": 3,
+      "empty_key": 3,
+      "null_key": null,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": true,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "kafkajs.legacy",
+      "label": "KafkaJS 2.2.4 LegacyPartitioner (pre-2.0 default)",
+      "backend": "node",
+      "partitions": 6,
+      "non_empty_key": 2,
+      "empty_key": 0,
+      "null_key": null,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": true,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "librdkafka.murmur2_random",
+      "label": "librdkafka 2.16.0 murmur2_random (Confluent-recommended Java-compatible setting)",
+      "backend": "native",
+      "partitions": 6,
+      "non_empty_key": 3,
+      "empty_key": 3,
+      "null_key": null,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": true,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "librdkafka.murmur2",
+      "label": "librdkafka 2.16.0 murmur2",
+      "backend": "native",
+      "partitions": 6,
+      "non_empty_key": 3,
+      "empty_key": 3,
+      "null_key": 3,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": false,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "librdkafka.consistent_random",
+      "label": "librdkafka 2.16.0 consistent_random (librdkafka default: CRC32)",
+      "backend": "native",
+      "partitions": 6,
+      "non_empty_key": 5,
+      "empty_key": null,
+      "null_key": null,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": true,
+        "empty_key_varied": true
+      }
+    },
+    {
+      "impl": "librdkafka.consistent",
+      "label": "librdkafka 2.16.0 consistent (CRC32)",
+      "backend": "native",
+      "partitions": 6,
+      "non_empty_key": 5,
+      "empty_key": 0,
+      "null_key": 0,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": false,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "librdkafka.fnv1a_random",
+      "label": "librdkafka 2.16.0 fnv1a_random",
+      "backend": "native",
+      "partitions": 6,
+      "non_empty_key": 0,
+      "empty_key": 3,
+      "null_key": null,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": true,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "librdkafka.fnv1a",
+      "label": "librdkafka 2.16.0 fnv1a",
+      "backend": "native",
+      "partitions": 6,
+      "non_empty_key": 0,
+      "empty_key": 3,
+      "null_key": 3,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": false,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "librdkafka.random",
+      "label": "librdkafka 2.16.0 random",
+      "backend": "native",
+      "partitions": 6,
+      "non_empty_key": null,
+      "empty_key": null,
+      "null_key": null,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": true,
+        "empty_key_varied": true
+      }
+    },
+    {
+      "impl": "kafka_python.default",
+      "label": "kafka-python 3.0.13 DefaultPartitioner",
+      "backend": "python_kafka",
+      "partitions": 6,
+      "non_empty_key": 3,
+      "empty_key": 3,
+      "null_key": null,
+      "probes": {
+        "calls_each": 64,
+        "null_key_varied": true,
+        "empty_key_varied": false
+      }
+    },
+    {
+      "impl": "ref.murmur2",
+      "label": "keywake pure-Python reference: Java DefaultPartitioner keyed path",
+      "backend": "ref",
+      "partitions": 6,
+      "non_empty_key": 3,
+      "empty_key": 3,
+      "null_key": null,
+      "probes": null
+    },
+    {
+      "impl": "ref.crc32_consistent",
+      "label": "keywake pure-Python reference: librdkafka consistent (CRC32)",
+      "backend": "ref",
+      "partitions": 6,
+      "non_empty_key": 5,
+      "empty_key": 0,
+      "null_key": 0,
+      "probes": null
+    },
+    {
+      "impl": "ref.crc32_consistent_random",
+      "label": "keywake pure-Python reference: librdkafka consistent_random (CRC32)",
+      "backend": "ref",
+      "partitions": 6,
+      "non_empty_key": 5,
+      "empty_key": null,
+      "null_key": null,
+      "probes": null
+    },
+    {
+      "impl": "ref.random",
+      "label": "keywake pure-Python reference: uniform random partitioner",
+      "backend": "ref",
+      "partitions": 6,
+      "non_empty_key": null,
+      "empty_key": null,
+      "null_key": null,
+      "probes": null
+    }
+  ]
+}

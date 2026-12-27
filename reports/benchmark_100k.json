@@ -1,0 +1,2065 @@
+{
+  "format": "keywake-benchmark-v1",
+  "tool": {
+    "name": "keywake",
+    "version": "0.1.0"
+  },
+  "keys": 100000,
+  "partition_counts": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    12,
+    24,
+    48,
+    256
+  ],
+  "baseline": "java.default",
+  "implementations": [
+    "java.default",
+    "kafkajs.default",
+    "kafkajs.legacy",
+    "librdkafka.murmur2_random",
+    "librdkafka.consistent_random",
+    "kafka_python.default",
+    "ref.murmur2"
+  ],
+  "corpus": {
+    "utf8_customer": 40000,
+    "utf8_event_varied_length": 15000,
+    "int64_be": 15000,
+    "int32_be": 10000,
+    "int32_le": 10000,
+    "avro_record_schema_id_1001": 10000
+  },
+  "drivers": {
+    "java.default": {
+      "backend": "java",
+      "jdk": "21.0.13.1",
+      "kafka_clients": "3.9.2"
+    },
+    "kafkajs.default": {
+      "backend": "kafkajs",
+      "kafkajs": "2.2.4",
+      "node": "v22.24.0"
+    },
+    "kafkajs.legacy": {
+      "backend": "kafkajs",
+      "kafkajs": "2.2.4",
+      "node": "v22.24.0"
+    },
+    "librdkafka.murmur2_random": {
+      "backend": "librdkafka",
+      "version": "2.16.0"
+    },
+    "librdkafka.consistent_random": {
+      "backend": "librdkafka",
+      "version": "2.16.0"
+    },
+    "kafka_python.default": {
+      "backend": "kafka-python",
+      "version": "3.0.13"
+    },
+    "ref.murmur2": {
+      "backend": "keywake-ref",
+      "keywake": "0.1.0"
+    }
+  },
+  "results": [
+    {
+      "partitioner": "java.default",
+      "partitions": 1,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 100000,
+      "max_partition_count": 100000,
+      "chi_square": 0.0
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 1,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 100000,
+      "max_partition_count": 100000,
+      "chi_square": 0.0
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 1,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 100000,
+      "max_partition_count": 100000,
+      "chi_square": 0.0
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 1,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 100000,
+      "max_partition_count": 100000,
+      "chi_square": 0.0
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 1,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 100000,
+      "max_partition_count": 100000,
+      "chi_square": 0.0
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 1,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 100000,
+      "max_partition_count": 100000,
+      "chi_square": 0.0
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 1,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 100000,
+      "max_partition_count": 100000,
+      "chi_square": 0.0
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 2,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 49994,
+      "max_partition_count": 50006,
+      "chi_square": 0.001
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 2,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 49994,
+      "max_partition_count": 50006,
+      "chi_square": 0.001
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 2,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 50381,
+      "mismatch_rate_vs_java_default": 0.50381,
+      "agreement_rate_vs_java_default": 0.49619,
+      "min_partition_count": 49945,
+      "max_partition_count": 50055,
+      "chi_square": 0.121
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 2,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 49994,
+      "max_partition_count": 50006,
+      "chi_square": 0.001
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 2,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 50119,
+      "mismatch_rate_vs_java_default": 0.50119,
+      "agreement_rate_vs_java_default": 0.49881,
+      "min_partition_count": 49951,
+      "max_partition_count": 50049,
+      "chi_square": 0.096
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 2,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 49994,
+      "max_partition_count": 50006,
+      "chi_square": 0.001
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 2,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 49994,
+      "max_partition_count": 50006,
+      "chi_square": 0.001
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 3,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 33042,
+      "max_partition_count": 33545,
+      "chi_square": 4.081
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 3,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 33042,
+      "max_partition_count": 33545,
+      "chi_square": 4.081
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 3,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 66539,
+      "mismatch_rate_vs_java_default": 0.66539,
+      "agreement_rate_vs_java_default": 0.33461,
+      "min_partition_count": 33194,
+      "max_partition_count": 33550,
+      "chi_square": 2.17
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 3,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 33042,
+      "max_partition_count": 33545,
+      "chi_square": 4.081
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 3,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 66668,
+      "mismatch_rate_vs_java_default": 0.66668,
+      "agreement_rate_vs_java_default": 0.33332,
+      "min_partition_count": 33205,
+      "max_partition_count": 33552,
+      "chi_square": 2.173
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 3,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 33042,
+      "max_partition_count": 33545,
+      "chi_square": 4.081
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 3,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 33042,
+      "max_partition_count": 33545,
+      "chi_square": 4.081
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 6,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 16487,
+      "max_partition_count": 16785,
+      "chi_square": 4.267
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 6,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 16487,
+      "max_partition_count": 16785,
+      "chi_square": 4.267
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 6,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 83344,
+      "mismatch_rate_vs_java_default": 0.83344,
+      "agreement_rate_vs_java_default": 0.16656,
+      "min_partition_count": 16531,
+      "max_partition_count": 16786,
+      "chi_square": 3.429
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 6,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 16487,
+      "max_partition_count": 16785,
+      "chi_square": 4.267
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 6,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 83372,
+      "mismatch_rate_vs_java_default": 0.83372,
+      "agreement_rate_vs_java_default": 0.16628,
+      "min_partition_count": 16467,
+      "max_partition_count": 16799,
+      "chi_square": 5.918
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 6,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 16487,
+      "max_partition_count": 16785,
+      "chi_square": 4.267
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 6,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 16487,
+      "max_partition_count": 16785,
+      "chi_square": 4.267
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 7,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 14144,
+      "max_partition_count": 14373,
+      "chi_square": 3.24
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 7,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 14144,
+      "max_partition_count": 14373,
+      "chi_square": 3.24
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 7,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 85597,
+      "mismatch_rate_vs_java_default": 0.85597,
+      "agreement_rate_vs_java_default": 0.14403,
+      "min_partition_count": 14215,
+      "max_partition_count": 14384,
+      "chi_square": 1.075
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 7,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 14144,
+      "max_partition_count": 14373,
+      "chi_square": 3.24
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 7,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 85575,
+      "mismatch_rate_vs_java_default": 0.85575,
+      "agreement_rate_vs_java_default": 0.14425,
+      "min_partition_count": 14170,
+      "max_partition_count": 14351,
+      "chi_square": 1.661
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 7,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 14144,
+      "max_partition_count": 14373,
+      "chi_square": 3.24
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 7,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 14144,
+      "max_partition_count": 14373,
+      "chi_square": 3.24
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 12,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 8197,
+      "max_partition_count": 8444,
+      "chi_square": 8.202
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 12,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 8197,
+      "max_partition_count": 8444,
+      "chi_square": 8.202
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 12,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 91634,
+      "mismatch_rate_vs_java_default": 0.91634,
+      "agreement_rate_vs_java_default": 0.08366,
+      "min_partition_count": 8140,
+      "max_partition_count": 8474,
+      "chi_square": 14.678
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 12,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 8197,
+      "max_partition_count": 8444,
+      "chi_square": 8.202
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 12,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 91591,
+      "mismatch_rate_vs_java_default": 0.91591,
+      "agreement_rate_vs_java_default": 0.08409,
+      "min_partition_count": 8172,
+      "max_partition_count": 8449,
+      "chi_square": 8.732
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 12,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 8197,
+      "max_partition_count": 8444,
+      "chi_square": 8.202
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 12,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 8197,
+      "max_partition_count": 8444,
+      "chi_square": 8.202
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 24,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 4083,
+      "max_partition_count": 4285,
+      "chi_square": 17.801
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 24,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 4083,
+      "max_partition_count": 4285,
+      "chi_square": 17.801
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 24,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 95969,
+      "mismatch_rate_vs_java_default": 0.95969,
+      "agreement_rate_vs_java_default": 0.04031,
+      "min_partition_count": 4038,
+      "max_partition_count": 4325,
+      "chi_square": 22.336
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 24,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 4083,
+      "max_partition_count": 4285,
+      "chi_square": 17.801
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 24,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 95799,
+      "mismatch_rate_vs_java_default": 0.95799,
+      "agreement_rate_vs_java_default": 0.04201,
+      "min_partition_count": 4071,
+      "max_partition_count": 4242,
+      "chi_square": 13.498
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 24,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 4083,
+      "max_partition_count": 4285,
+      "chi_square": 17.801
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 24,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 4083,
+      "max_partition_count": 4285,
+      "chi_square": 17.801
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 48,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 1995,
+      "max_partition_count": 2178,
+      "chi_square": 43.696
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 48,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 1995,
+      "max_partition_count": 2178,
+      "chi_square": 43.696
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 48,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 97965,
+      "mismatch_rate_vs_java_default": 0.97965,
+      "agreement_rate_vs_java_default": 0.02035,
+      "min_partition_count": 1968,
+      "max_partition_count": 2209,
+      "chi_square": 50.445
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 48,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 1995,
+      "max_partition_count": 2178,
+      "chi_square": 43.696
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 48,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 97929,
+      "mismatch_rate_vs_java_default": 0.97929,
+      "agreement_rate_vs_java_default": 0.02071,
+      "min_partition_count": 2009,
+      "max_partition_count": 2154,
+      "chi_square": 27.234
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 48,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 1995,
+      "max_partition_count": 2178,
+      "chi_square": 43.696
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 48,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 1995,
+      "max_partition_count": 2178,
+      "chi_square": 43.696
+    },
+    {
+      "partitioner": "java.default",
+      "partitions": 256,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 322,
+      "max_partition_count": 443,
+      "chi_square": 194.903
+    },
+    {
+      "partitioner": "kafkajs.default",
+      "partitions": 256,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 322,
+      "max_partition_count": 443,
+      "chi_square": 194.903
+    },
+    {
+      "partitioner": "kafkajs.legacy",
+      "partitions": 256,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 99620,
+      "mismatch_rate_vs_java_default": 0.9962,
+      "agreement_rate_vs_java_default": 0.0038,
+      "min_partition_count": 338,
+      "max_partition_count": 443,
+      "chi_square": 256.195
+    },
+    {
+      "partitioner": "librdkafka.murmur2_random",
+      "partitions": 256,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 322,
+      "max_partition_count": 443,
+      "chi_square": 194.903
+    },
+    {
+      "partitioner": "librdkafka.consistent_random",
+      "partitions": 256,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 99637,
+      "mismatch_rate_vs_java_default": 0.99637,
+      "agreement_rate_vs_java_default": 0.00363,
+      "min_partition_count": 355,
+      "max_partition_count": 432,
+      "chi_square": 110.418
+    },
+    {
+      "partitioner": "kafka_python.default",
+      "partitions": 256,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 322,
+      "max_partition_count": 443,
+      "chi_square": 194.903
+    },
+    {
+      "partitioner": "ref.murmur2",
+      "partitions": 256,
+      "keys": 100000,
+      "deterministic_results": 100000,
+      "mismatches_vs_java_default": 0,
+      "mismatch_rate_vs_java_default": 0.0,
+      "agreement_rate_vs_java_default": 1.0,
+      "min_partition_count": 322,
+      "max_partition_count": 443,
+      "chi_square": 194.903
+    }
+  ],
+  "pairwise_agreement_counts": {
+    "1": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "2": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 49619,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 49881,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 49619,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 49881,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 49619,
+        "kafkajs.default": 49619,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 49619,
+        "librdkafka.consistent_random": 49822,
+        "kafka_python.default": 49619,
+        "ref.murmur2": 49619
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 49619,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 49881,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 49881,
+        "kafkajs.default": 49881,
+        "kafkajs.legacy": 49822,
+        "librdkafka.murmur2_random": 49881,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 49881,
+        "ref.murmur2": 49881
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 49619,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 49881,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 49619,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 49881,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "3": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 33461,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 33332,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 33461,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 33332,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 33461,
+        "kafkajs.default": 33461,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 33461,
+        "librdkafka.consistent_random": 33452,
+        "kafka_python.default": 33461,
+        "ref.murmur2": 33461
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 33461,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 33332,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 33332,
+        "kafkajs.default": 33332,
+        "kafkajs.legacy": 33452,
+        "librdkafka.murmur2_random": 33332,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 33332,
+        "ref.murmur2": 33332
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 33461,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 33332,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 33461,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 33332,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "6": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 16656,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 16628,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 16656,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 16628,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 16656,
+        "kafkajs.default": 16656,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 16656,
+        "librdkafka.consistent_random": 16554,
+        "kafka_python.default": 16656,
+        "ref.murmur2": 16656
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 16656,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 16628,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 16628,
+        "kafkajs.default": 16628,
+        "kafkajs.legacy": 16554,
+        "librdkafka.murmur2_random": 16628,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 16628,
+        "ref.murmur2": 16628
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 16656,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 16628,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 16656,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 16628,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "7": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 14403,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 14425,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 14403,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 14425,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 14403,
+        "kafkajs.default": 14403,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 14403,
+        "librdkafka.consistent_random": 14402,
+        "kafka_python.default": 14403,
+        "ref.murmur2": 14403
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 14403,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 14425,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 14425,
+        "kafkajs.default": 14425,
+        "kafkajs.legacy": 14402,
+        "librdkafka.murmur2_random": 14425,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 14425,
+        "ref.murmur2": 14425
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 14403,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 14425,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 14403,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 14425,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "12": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 8366,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 8409,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 8366,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 8409,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 8366,
+        "kafkajs.default": 8366,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 8366,
+        "librdkafka.consistent_random": 8226,
+        "kafka_python.default": 8366,
+        "ref.murmur2": 8366
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 8366,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 8409,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 8409,
+        "kafkajs.default": 8409,
+        "kafkajs.legacy": 8226,
+        "librdkafka.murmur2_random": 8409,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 8409,
+        "ref.murmur2": 8409
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 8366,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 8409,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 8366,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 8409,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "24": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 4031,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 4201,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 4031,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 4201,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 4031,
+        "kafkajs.default": 4031,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 4031,
+        "librdkafka.consistent_random": 4050,
+        "kafka_python.default": 4031,
+        "ref.murmur2": 4031
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 4031,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 4201,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 4201,
+        "kafkajs.default": 4201,
+        "kafkajs.legacy": 4050,
+        "librdkafka.murmur2_random": 4201,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 4201,
+        "ref.murmur2": 4201
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 4031,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 4201,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 4031,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 4201,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "48": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 2035,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 2071,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 2035,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 2071,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 2035,
+        "kafkajs.default": 2035,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 2035,
+        "librdkafka.consistent_random": 2000,
+        "kafka_python.default": 2035,
+        "ref.murmur2": 2035
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 2035,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 2071,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 2071,
+        "kafkajs.default": 2071,
+        "kafkajs.legacy": 2000,
+        "librdkafka.murmur2_random": 2071,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 2071,
+        "ref.murmur2": 2071
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 2035,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 2071,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 2035,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 2071,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    },
+    "256": {
+      "java.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 380,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 363,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 380,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 363,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "kafkajs.legacy": {
+        "java.default": 380,
+        "kafkajs.default": 380,
+        "kafkajs.legacy": 100000,
+        "librdkafka.murmur2_random": 380,
+        "librdkafka.consistent_random": 375,
+        "kafka_python.default": 380,
+        "ref.murmur2": 380
+      },
+      "librdkafka.murmur2_random": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 380,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 363,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "librdkafka.consistent_random": {
+        "java.default": 363,
+        "kafkajs.default": 363,
+        "kafkajs.legacy": 375,
+        "librdkafka.murmur2_random": 363,
+        "librdkafka.consistent_random": 100000,
+        "kafka_python.default": 363,
+        "ref.murmur2": 363
+      },
+      "kafka_python.default": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 380,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 363,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      },
+      "ref.murmur2": {
+        "java.default": 100000,
+        "kafkajs.default": 100000,
+        "kafkajs.legacy": 380,
+        "librdkafka.murmur2_random": 100000,
+        "librdkafka.consistent_random": 363,
+        "kafka_python.default": 100000,
+        "ref.murmur2": 100000
+      }
+    }
+  },
+  "same_bytes_migration_tombstones": [
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 1,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 49619,
+      "ineffective_tombstones": 50381,
+      "effective_rate": 0.49619
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 49619,
+      "ineffective_tombstones": 50381,
+      "effective_rate": 0.49619
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 49881,
+      "ineffective_tombstones": 50119,
+      "effective_rate": 0.49881
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 49881,
+      "ineffective_tombstones": 50119,
+      "effective_rate": 0.49881
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 49881,
+      "ineffective_tombstones": 50119,
+      "effective_rate": 0.49881
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 2,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 33461,
+      "ineffective_tombstones": 66539,
+      "effective_rate": 0.33461
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 33461,
+      "ineffective_tombstones": 66539,
+      "effective_rate": 0.33461
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 33332,
+      "ineffective_tombstones": 66668,
+      "effective_rate": 0.33332
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 33332,
+      "ineffective_tombstones": 66668,
+      "effective_rate": 0.33332
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 33332,
+      "ineffective_tombstones": 66668,
+      "effective_rate": 0.33332
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 3,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 16656,
+      "ineffective_tombstones": 83344,
+      "effective_rate": 0.16656
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 16656,
+      "ineffective_tombstones": 83344,
+      "effective_rate": 0.16656
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 16628,
+      "ineffective_tombstones": 83372,
+      "effective_rate": 0.16628
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 16628,
+      "ineffective_tombstones": 83372,
+      "effective_rate": 0.16628
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 16628,
+      "ineffective_tombstones": 83372,
+      "effective_rate": 0.16628
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 6,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 14403,
+      "ineffective_tombstones": 85597,
+      "effective_rate": 0.14403
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 14403,
+      "ineffective_tombstones": 85597,
+      "effective_rate": 0.14403
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 14425,
+      "ineffective_tombstones": 85575,
+      "effective_rate": 0.14425
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 14425,
+      "ineffective_tombstones": 85575,
+      "effective_rate": 0.14425
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 14425,
+      "ineffective_tombstones": 85575,
+      "effective_rate": 0.14425
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 7,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 8366,
+      "ineffective_tombstones": 91634,
+      "effective_rate": 0.08366
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 8366,
+      "ineffective_tombstones": 91634,
+      "effective_rate": 0.08366
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 8409,
+      "ineffective_tombstones": 91591,
+      "effective_rate": 0.08409
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 8409,
+      "ineffective_tombstones": 91591,
+      "effective_rate": 0.08409
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 8409,
+      "ineffective_tombstones": 91591,
+      "effective_rate": 0.08409
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 12,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 4031,
+      "ineffective_tombstones": 95969,
+      "effective_rate": 0.04031
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 4031,
+      "ineffective_tombstones": 95969,
+      "effective_rate": 0.04031
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 4201,
+      "ineffective_tombstones": 95799,
+      "effective_rate": 0.04201
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 4201,
+      "ineffective_tombstones": 95799,
+      "effective_rate": 0.04201
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 4201,
+      "ineffective_tombstones": 95799,
+      "effective_rate": 0.04201
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 24,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 2035,
+      "ineffective_tombstones": 97965,
+      "effective_rate": 0.02035
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 2035,
+      "ineffective_tombstones": 97965,
+      "effective_rate": 0.02035
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 2071,
+      "ineffective_tombstones": 97929,
+      "effective_rate": 0.02071
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 2071,
+      "ineffective_tombstones": 97929,
+      "effective_rate": 0.02071
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 2071,
+      "ineffective_tombstones": 97929,
+      "effective_rate": 0.02071
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 48,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "kafkajs.legacy",
+      "new": "kafkajs.default",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 380,
+      "ineffective_tombstones": 99620,
+      "effective_rate": 0.0038
+    },
+    {
+      "old": "kafkajs.default",
+      "new": "kafkajs.legacy",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 380,
+      "ineffective_tombstones": 99620,
+      "effective_rate": 0.0038
+    },
+    {
+      "old": "java.default",
+      "new": "kafkajs.default",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.consistent_random",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 363,
+      "ineffective_tombstones": 99637,
+      "effective_rate": 0.00363
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "kafkajs.default",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 363,
+      "ineffective_tombstones": 99637,
+      "effective_rate": 0.00363
+    },
+    {
+      "old": "librdkafka.consistent_random",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 363,
+      "ineffective_tombstones": 99637,
+      "effective_rate": 0.00363
+    },
+    {
+      "old": "java.default",
+      "new": "librdkafka.murmur2_random",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    },
+    {
+      "old": "java.default",
+      "new": "kafka_python.default",
+      "partitions": 256,
+      "same_key_bytes": true,
+      "effective_tombstones": 100000,
+      "ineffective_tombstones": 0,
+      "effective_rate": 1.0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "java-default-to-librdkafka-default",
+  "description": "A Java producer (murmur2) is replaced by a librdkafka-based producer left on its default partitioner (consistent_random, CRC32). Identical key bytes route to different partitions; this is the classic Confluent 'standardized hashing' mismatch.",
+  "topic": "orders",
+  "old": {
+    "producer": "Apache Kafka Java client 3.9.2",
+    "partitioner": "java.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "new": {
+    "producer": "librdkafka 2.16.0 default (consistent_random)",
+    "partitioner": "librdkafka.consistent_random",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "keys": [
+    {
+      "id": "my_key_1",
+      "value": "my_key_1"
+    }
+  ],
+  "expected": {
+    "verdict": "hazard",
+    "keys": [
+      {
+        "id": "my_key_1",
+        "key_bytes_equal": true,
+        "old_partition": 0,
+        "new_partition": 2,
+        "tombstone_outcome": "ineffective",
+        "tombstone_causes": [
+          "partitioner_changed"
+        ],
+        "update_outcome": "stranded",
+        "update_causes": [
+          "partitioner_changed"
+        ],
+        "compacted_old_value_survives": true
+      }
+    ]
+  }
+}

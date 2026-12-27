@@ -1,0 +1,34 @@
+{
+  "name": "kafkajs-2.0-legacy-to-default",
+  "description": "Upgrading KafkaJS from 1.x (LegacyPartitioner) to 2.x (DefaultPartitioner) with unchanged UTF-8 key serialization. Both producers write the same bytes, but the legacy JS-number murmur2 routes some keys to a different partition, so a post-upgrade tombstone does not reach the old record.",
+  "topic": "customers",
+  "old": {
+    "producer": "kafkajs 1.x style (LegacyPartitioner)",
+    "partitioner": "kafkajs.legacy",
+    "partitions": 6,
+    "encoder": {"encoding": "utf8"}
+  },
+  "new": {
+    "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+    "partitioner": "kafkajs.default",
+    "partitions": 6,
+    "encoder": {"encoding": "utf8"}
+  },
+  "keys": [
+    {"id": "customer-42", "value": "customer-42"}
+  ],
+  "expected": {
+    "verdict": "hazard",
+    "keys": [
+      {
+        "id": "customer-42",
+        "key_bytes_equal": true,
+        "old_partition": 2,
+        "new_partition": 3,
+        "tombstone_outcome": "ineffective",
+        "tombstone_causes": ["partitioner_changed"],
+        "update_outcome": "stranded"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "librdkafka-empty-key-consistent-random-to-murmur2-random",
+  "description": "librdkafka issue #4510: a producer using the librdkafka default (consistent_random) sends zero-length non-null keys to random partitions, while murmur2_random hashes the same empty bytes deterministically (and randomizes only NULL keys). After switching partitioners, empty-key tombstones only reach the old record's partition by chance.",
+  "topic": "signups",
+  "old": {
+    "producer": "librdkafka 2.16.0 default (consistent_random)",
+    "partitioner": "librdkafka.consistent_random",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "empty"
+    }
+  },
+  "new": {
+    "producer": "librdkafka 2.16.0 murmur2_random",
+    "partitioner": "librdkafka.murmur2_random",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "empty"
+    }
+  },
+  "keys": [
+    {
+      "id": "empty-key",
+      "value": null
+    }
+  ],
+  "expected": {
+    "verdict": "indeterminate",
+    "keys": [
+      {
+        "id": "empty-key",
+        "key_bytes_equal": true,
+        "old_partition": null,
+        "new_partition": 3,
+        "tombstone_outcome": "indeterminate",
+        "tombstone_causes": [
+          "nondeterministic_routing"
+        ],
+        "update_outcome": "indeterminate",
+        "compacted_old_value_survives": null
+      }
+    ]
+  }
+}

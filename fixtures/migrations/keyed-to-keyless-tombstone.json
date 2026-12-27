@@ -1,0 +1,51 @@
+{
+  "name": "keyed-to-keyless-tombstone",
+  "description": "The old producer writes keyed customer records; the replacement emits a null key (for example, it drops the key when value is null). Kafka's log cleaner discards keyless records, so the keyless tombstone cannot delete the keyed record in any partition.",
+  "topic": "customers",
+  "old": {
+    "producer": "old keyed producer",
+    "partitioner": "kafkajs.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "new": {
+    "producer": "new producer that drops keys on deletes",
+    "partitioner": "kafkajs.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "null"
+    }
+  },
+  "keys": [
+    {
+      "id": "customer-42",
+      "value": "customer-42"
+    }
+  ],
+  "expected": {
+    "verdict": "hazard",
+    "keys": [
+      {
+        "id": "customer-42",
+        "old_key_hex": "637573746f6d65722d3432",
+        "new_key_hex": null,
+        "key_bytes_equal": false,
+        "old_partition": 3,
+        "new_partition": null,
+        "tombstone_outcome": "ineffective",
+        "tombstone_causes": [
+          "key_bytes_changed",
+          "tombstone_keyless"
+        ],
+        "update_outcome": "stranded",
+        "update_causes": [
+          "key_bytes_changed",
+          "keyless_update"
+        ],
+        "compacted_old_value_survives": true
+      }
+    ]
+  }
+}

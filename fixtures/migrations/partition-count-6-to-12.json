@@ -1,0 +1,47 @@
+{
+  "name": "partition-count-6-to-12",
+  "description": "Same producer and key bytes, but the topic is recreated/expanded from 6 to 12 partitions during a migration. murmur2(toPositive) % n moves keys whose partition is >= 6 to a different partition, so tombstones written after the change strand records in the old partitions.",
+  "topic": "customers",
+  "old": {
+    "producer": "Apache Kafka Java client 3.9.2",
+    "partitioner": "java.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "new": {
+    "producer": "Apache Kafka Java client 3.9.2",
+    "partitioner": "java.default",
+    "partitions": 12,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "keys": [
+    {
+      "id": "customer-42",
+      "value": "customer-42"
+    }
+  ],
+  "expected": {
+    "verdict": "hazard",
+    "keys": [
+      {
+        "id": "customer-42",
+        "key_bytes_equal": true,
+        "old_partition": 3,
+        "new_partition": 9,
+        "tombstone_outcome": "ineffective",
+        "tombstone_causes": [
+          "partition_count_changed"
+        ],
+        "update_outcome": "stranded",
+        "update_causes": [
+          "partition_count_changed"
+        ],
+        "compacted_old_value_survives": true
+      }
+    ]
+  }
+}

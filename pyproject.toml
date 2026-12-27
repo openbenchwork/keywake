@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keywake"
+version = "0.1.0"
+description = "Offline Kafka producer-migration checker: serialized key bytes, partition routing, and compacted tombstone outcomes"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<4"
+authors = [{ name = "Moy Yuan" }]
+keywords = ["kafka", "partitioner", "murmur2", "avro", "log-compaction", "tombstone", "migration"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Distributed Computing",
+]
+dependencies = [
+    "kafka-python==3.0.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "fastavro==1.14.0",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+keywake = "keywake.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+keywake = ["drivers/java/*.java", "drivers/node/*.js", "drivers/node/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "live: requires the pinned runtime built by scripts/setup_runtime.sh",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".runtime", ".venv", "dist", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/*.py" = ["E402"]

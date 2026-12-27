@@ -1,0 +1,67 @@
+{
+  "name": "kafkajs-2.0-upgrade-service",
+  "description": "A realistic multi-key KafkaJS 1.x -> 2.x producer upgrade for one service topic. Some keys happen to agree between LegacyPartitioner and DefaultPartitioner and pass; the rest are tombstones that miss the old partition. keywake's minimizer should reduce this to a single failing logical key.",
+  "topic": "customers",
+  "old": {
+    "producer": "kafkajs 1.x style (LegacyPartitioner)",
+    "partitioner": "kafkajs.legacy",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "new": {
+    "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+    "partitioner": "kafkajs.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "keys": [
+    {
+      "id": "customer-1",
+      "value": "customer-1"
+    },
+    {
+      "id": "customer-7",
+      "value": "customer-7"
+    },
+    {
+      "id": "customer-99",
+      "value": "customer-99"
+    },
+    {
+      "id": "customer-1001",
+      "value": "customer-1001"
+    },
+    {
+      "id": "customer-31337",
+      "value": "customer-31337"
+    },
+    {
+      "id": "cust-é-42",
+      "value": "cust-é-42"
+    },
+    {
+      "id": "acct:00000042",
+      "value": "acct:00000042"
+    },
+    {
+      "id": "customer-42",
+      "value": "customer-42"
+    }
+  ],
+  "expected": {
+    "verdict": "hazard",
+    "summary": {
+      "keys": 8,
+      "hazards": 7,
+      "tombstone_effective": 1,
+      "tombstone_ineffective": 7
+    },
+    "minimized_keys": [
+      "customer-42"
+    ]
+  }
+}

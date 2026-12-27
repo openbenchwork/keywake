@@ -1,0 +1,1483 @@
+{
+  "format": "keywake-reference-vectors-v1",
+  "provenance": {
+    "confluent_table": {
+      "source": "https://www.confluent.io/blog/standardized-hashing-across-java-and-non-java-producers/",
+      "note": "Transcribed from the article's tables: the published 'Murmur2 Hash', Java partition and CRC32 hash for 6 partitions. The article's Murmur2 Hash column is Utils.murmur2 masked with toPositive (not the signed int32 returned by Utils.murmur2), so both values are recorded: murmur2_published = toPositive(signed) and murmur2_signed from live Java 3.9.2. The article does not print CRC32 partitions; librdkafka_consistent_partition is recorded from pinned librdkafka 2.16.0 consistent (CRC32 % 6)."
+    },
+    "recorded_vectors": {
+      "generated_by": "experiments/make_reference_vectors.py",
+      "implementations": {
+        "java.default": "Temurin JDK 21.0.13.1+2 + kafka-clients 3.9.2",
+        "kafkajs.default/legacy": "Node v22.24.0 + kafkajs 2.2.4",
+        "librdkafka.*": "librdkafka 2.16.0 (built from source, minimal features)",
+        "kafka_python.default": "kafka-python 3.0.13",
+        "ref.*": "keywake 0.1.0 pure-Python reference implementations"
+      },
+      "note": "Recorded outputs of the pinned implementations for regression and cross-language comparison; not independent ground truth. The Confluent table above is the independent published reference."
+    }
+  },
+  "confluent_table": {
+    "partitions": 6,
+    "rows": [
+      {
+        "key": "my_key_1",
+        "murmur2_published": 1322862588,
+        "murmur2_signed": 1322862588,
+        "java_partition": 0,
+        "crc32": 2133006026,
+        "librdkafka_consistent_partition": 2
+      },
+      {
+        "key": "my_key_2",
+        "murmur2_published": 201614428,
+        "murmur2_signed": -1945869220,
+        "java_partition": 4,
+        "crc32": 3861530480,
+        "librdkafka_consistent_partition": 2
+      },
+      {
+        "key": "my_key_3",
+        "murmur2_published": 273244397,
+        "murmur2_signed": -1874239251,
+        "java_partition": 5,
+        "crc32": 2435676134,
+        "librdkafka_consistent_partition": 2
+      },
+      {
+        "key": "my_key_4",
+        "murmur2_published": 1336656080,
+        "murmur2_signed": 1336656080,
+        "java_partition": 2,
+        "crc32": 256500293,
+        "librdkafka_consistent_partition": 5
+      }
+    ]
+  },
+  "schemas": {
+    "1001": {
+      "type": "record",
+      "name": "CustomerKey",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ]
+    },
+    "2000": "string"
+  },
+  "vectors": [
+    {
+      "id": "confluent-my_key_1",
+      "encoding": "utf8",
+      "value": "my_key_1",
+      "key_hex": "6d795f6b65795f31",
+      "hashes": {
+        "java.default": 1322862588,
+        "kafkajs.default": 1322862588,
+        "kafkajs.legacy": 2113198568,
+        "kafka_python.default": 1322862588,
+        "ref.murmur2": 1322862588
+      },
+      "crc32": 2133006026,
+      "fnv1a": 2049771265,
+      "partitions": {
+        "6": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 2,
+          "librdkafka.consistent_random": 2,
+          "librdkafka.fnv1a": 1,
+          "librdkafka.fnv1a_random": 1,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 2,
+          "ref.crc32_consistent_random": 2
+        },
+        "12": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 8,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 2,
+          "librdkafka.consistent_random": 2,
+          "librdkafka.fnv1a": 1,
+          "librdkafka.fnv1a_random": 1,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 2,
+          "ref.crc32_consistent_random": 2
+        }
+      }
+    },
+    {
+      "id": "confluent-my_key_2",
+      "encoding": "utf8",
+      "value": "my_key_2",
+      "key_hex": "6d795f6b65795f32",
+      "hashes": {
+        "java.default": -1945869220,
+        "kafkajs.default": -1945869220,
+        "kafkajs.legacy": 136188220,
+        "kafka_python.default": -1945869220,
+        "ref.murmur2": -1945869220
+      },
+      "crc32": 3861530480,
+      "fnv1a": 2032993646,
+      "partitions": {
+        "6": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 4,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 2,
+          "librdkafka.consistent_random": 2,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 2,
+          "ref.crc32_consistent_random": 2
+        },
+        "12": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 4,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 8,
+          "librdkafka.consistent_random": 8,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 8,
+          "ref.crc32_consistent_random": 8
+        }
+      }
+    },
+    {
+      "id": "confluent-my_key_3",
+      "encoding": "utf8",
+      "value": "my_key_3",
+      "key_hex": "6d795f6b65795f33",
+      "hashes": {
+        "java.default": -1874239251,
+        "kafkajs.default": -1874239251,
+        "kafkajs.legacy": -62753273,
+        "kafka_python.default": -1874239251,
+        "ref.murmur2": -1874239251
+      },
+      "crc32": 2435676134,
+      "fnv1a": 2016216027,
+      "partitions": {
+        "6": {
+          "java.default": 5,
+          "kafkajs.default": 5,
+          "kafkajs.legacy": 3,
+          "librdkafka.murmur2_random": 5,
+          "librdkafka.murmur2": 5,
+          "librdkafka.consistent": 2,
+          "librdkafka.consistent_random": 2,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 5,
+          "ref.murmur2": 5,
+          "ref.crc32_consistent": 2,
+          "ref.crc32_consistent_random": 2
+        },
+        "12": {
+          "java.default": 5,
+          "kafkajs.default": 5,
+          "kafkajs.legacy": 3,
+          "librdkafka.murmur2_random": 5,
+          "librdkafka.murmur2": 5,
+          "librdkafka.consistent": 2,
+          "librdkafka.consistent_random": 2,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 5,
+          "ref.murmur2": 5,
+          "ref.crc32_consistent": 2,
+          "ref.crc32_consistent_random": 2
+        }
+      }
+    },
+    {
+      "id": "confluent-my_key_4",
+      "encoding": "utf8",
+      "value": "my_key_4",
+      "key_hex": "6d795f6b65795f34",
+      "hashes": {
+        "java.default": 1336656080,
+        "kafkajs.default": 1336656080,
+        "kafkajs.legacy": 764741930,
+        "kafka_python.default": 1336656080,
+        "ref.murmur2": 1336656080
+      },
+      "crc32": 256500293,
+      "fnv1a": 2133659360,
+      "partitions": {
+        "6": {
+          "java.default": 2,
+          "kafkajs.default": 2,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 2,
+          "librdkafka.murmur2": 2,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 2,
+          "ref.murmur2": 2,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        },
+        "12": {
+          "java.default": 8,
+          "kafkajs.default": 8,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 8,
+          "librdkafka.murmur2": 8,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 8,
+          "librdkafka.fnv1a_random": 8,
+          "kafka_python.default": 8,
+          "ref.murmur2": 8,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        }
+      }
+    },
+    {
+      "id": "customer-42",
+      "encoding": "utf8",
+      "value": "customer-42",
+      "key_hex": "637573746f6d65722d3432",
+      "hashes": {
+        "java.default": -542987495,
+        "kafkajs.default": -542987495,
+        "kafkajs.legacy": -1646709840,
+        "kafka_python.default": -542987495,
+        "ref.murmur2": -542987495
+      },
+      "crc32": 1241360405,
+      "fnv1a": 26694210,
+      "partitions": {
+        "6": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        },
+        "12": {
+          "java.default": 9,
+          "kafkajs.default": 9,
+          "kafkajs.legacy": 8,
+          "librdkafka.murmur2_random": 9,
+          "librdkafka.murmur2": 9,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 6,
+          "librdkafka.fnv1a_random": 6,
+          "kafka_python.default": 9,
+          "ref.murmur2": 9,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        }
+      }
+    },
+    {
+      "id": "empty-utf8",
+      "encoding": "utf8",
+      "value": "",
+      "key_hex": "",
+      "hashes": {
+        "java.default": 275646681,
+        "kafkajs.default": 275646681,
+        "kafkajs.legacy": 275646684,
+        "kafka_python.default": 275646681,
+        "ref.murmur2": 275646681
+      },
+      "crc32": 0,
+      "fnv1a": 2128831035,
+      "partitions": {
+        "6": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": null,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": null
+        },
+        "12": {
+          "java.default": 9,
+          "kafkajs.default": 9,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 9,
+          "librdkafka.murmur2": 9,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": null,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 9,
+          "ref.murmur2": 9,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": null
+        }
+      }
+    },
+    {
+      "id": "len-1",
+      "encoding": "utf8",
+      "value": "a",
+      "key_hex": "61",
+      "hashes": {
+        "java.default": -1563381124,
+        "kafkajs.default": -1563381124,
+        "kafkajs.legacy": -809885833,
+        "kafka_python.default": -1563381124,
+        "ref.murmur2": -1563381124
+      },
+      "crc32": 3904355907,
+      "fnv1a": 468965076,
+      "partitions": {
+        "6": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 3,
+          "librdkafka.consistent_random": 3,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 3,
+          "ref.crc32_consistent_random": 3
+        },
+        "12": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 7,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 3,
+          "librdkafka.consistent_random": 3,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 3,
+          "ref.crc32_consistent_random": 3
+        }
+      }
+    },
+    {
+      "id": "len-2",
+      "encoding": "utf8",
+      "value": "ab",
+      "key_hex": "6162",
+      "hashes": {
+        "java.default": 316155434,
+        "kafkajs.default": 316155434,
+        "kafkajs.legacy": -1686076413,
+        "kafka_python.default": 316155434,
+        "ref.murmur2": 316155434
+      },
+      "crc32": 2659403885,
+      "fnv1a": 1294271946,
+      "partitions": {
+        "6": {
+          "java.default": 2,
+          "kafkajs.default": 2,
+          "kafkajs.legacy": 5,
+          "librdkafka.murmur2_random": 2,
+          "librdkafka.murmur2": 2,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 2,
+          "ref.murmur2": 2,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        },
+        "12": {
+          "java.default": 2,
+          "kafkajs.default": 2,
+          "kafkajs.legacy": 11,
+          "librdkafka.murmur2_random": 2,
+          "librdkafka.murmur2": 2,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 6,
+          "librdkafka.fnv1a_random": 6,
+          "kafka_python.default": 2,
+          "ref.murmur2": 2,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        }
+      }
+    },
+    {
+      "id": "len-3",
+      "encoding": "utf8",
+      "value": "abc",
+      "key_hex": "616263",
+      "hashes": {
+        "java.default": 479470107,
+        "kafkajs.default": 479470107,
+        "kafkajs.legacy": 1545667907,
+        "kafka_python.default": 479470107,
+        "ref.murmur2": 479470107
+      },
+      "crc32": 891568578,
+      "fnv1a": 440920331,
+      "partitions": {
+        "6": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 5,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": 0,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": 0
+        },
+        "12": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 11,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 6,
+          "librdkafka.consistent_random": 6,
+          "librdkafka.fnv1a": 11,
+          "librdkafka.fnv1a_random": 11,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 6,
+          "ref.crc32_consistent_random": 6
+        }
+      }
+    },
+    {
+      "id": "len-4",
+      "encoding": "utf8",
+      "value": "abcd",
+      "key_hex": "61626364",
+      "hashes": {
+        "java.default": -1323649548,
+        "kafkajs.default": -1323649548,
+        "kafkajs.legacy": -2139815384,
+        "kafka_python.default": -1323649548,
+        "ref.murmur2": -1323649548
+      },
+      "crc32": 3984772369,
+      "fnv1a": 835421763,
+      "partitions": {
+        "6": {
+          "java.default": 2,
+          "kafkajs.default": 2,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 2,
+          "librdkafka.murmur2": 2,
+          "librdkafka.consistent": 1,
+          "librdkafka.consistent_random": 1,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 2,
+          "ref.murmur2": 2,
+          "ref.crc32_consistent": 1,
+          "ref.crc32_consistent_random": 1
+        },
+        "12": {
+          "java.default": 8,
+          "kafkajs.default": 8,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 8,
+          "librdkafka.murmur2": 8,
+          "librdkafka.consistent": 1,
+          "librdkafka.consistent_random": 1,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 8,
+          "ref.murmur2": 8,
+          "ref.crc32_consistent": 1,
+          "ref.crc32_consistent_random": 1
+        }
+      }
+    },
+    {
+      "id": "len-5",
+      "encoding": "utf8",
+      "value": "abcde",
+      "key_hex": "6162636465",
+      "hashes": {
+        "java.default": 461995741,
+        "kafkajs.default": 461995741,
+        "kafkajs.legacy": 1468550417,
+        "kafka_python.default": 461995741,
+        "ref.murmur2": 461995741
+      },
+      "crc32": 2240272485,
+      "fnv1a": 1956368136,
+      "partitions": {
+        "6": {
+          "java.default": 1,
+          "kafkajs.default": 1,
+          "kafkajs.legacy": 5,
+          "librdkafka.murmur2_random": 1,
+          "librdkafka.murmur2": 1,
+          "librdkafka.consistent": 3,
+          "librdkafka.consistent_random": 3,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 1,
+          "ref.murmur2": 1,
+          "ref.crc32_consistent": 3,
+          "ref.crc32_consistent_random": 3
+        },
+        "12": {
+          "java.default": 1,
+          "kafkajs.default": 1,
+          "kafkajs.legacy": 5,
+          "librdkafka.murmur2_random": 1,
+          "librdkafka.murmur2": 1,
+          "librdkafka.consistent": 9,
+          "librdkafka.consistent_random": 9,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 1,
+          "ref.murmur2": 1,
+          "ref.crc32_consistent": 9,
+          "ref.crc32_consistent_random": 9
+        }
+      }
+    },
+    {
+      "id": "len-6",
+      "encoding": "utf8",
+      "value": "abcdef",
+      "key_hex": "616263646566",
+      "hashes": {
+        "java.default": 1870650108,
+        "kafkajs.default": 1870650108,
+        "kafkajs.legacy": 1879373000,
+        "kafka_python.default": 1870650108,
+        "ref.murmur2": 1870650108
+      },
+      "crc32": 1267612143,
+      "fnv1a": 12088790,
+      "partitions": {
+        "6": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 3,
+          "librdkafka.consistent_random": 3,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 3,
+          "ref.crc32_consistent_random": 3
+        },
+        "12": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 8,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 3,
+          "librdkafka.consistent_random": 3,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 3,
+          "ref.crc32_consistent_random": 3
+        }
+      }
+    },
+    {
+      "id": "len-7",
+      "encoding": "utf8",
+      "value": "abcdefg",
+      "key_hex": "61626364656667",
+      "hashes": {
+        "java.default": -346467175,
+        "kafkajs.default": -346467175,
+        "kafkajs.legacy": -1887166326,
+        "kafka_python.default": -346467175,
+        "ref.murmur2": -346467175
+      },
+      "crc32": 824863398,
+      "fnv1a": 715044663,
+      "partitions": {
+        "6": {
+          "java.default": 1,
+          "kafkajs.default": 1,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 1,
+          "librdkafka.murmur2": 1,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": 0,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 1,
+          "ref.murmur2": 1,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": 0
+        },
+        "12": {
+          "java.default": 1,
+          "kafkajs.default": 1,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 1,
+          "librdkafka.murmur2": 1,
+          "librdkafka.consistent": 6,
+          "librdkafka.consistent_random": 6,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 1,
+          "ref.murmur2": 1,
+          "ref.crc32_consistent": 6,
+          "ref.crc32_consistent_random": 6
+        }
+      }
+    },
+    {
+      "id": "utf8-latin1",
+      "encoding": "utf8",
+      "value": "cust-é-42",
+      "key_hex": "637573742dc3a92d3432",
+      "hashes": {
+        "java.default": -1150701219,
+        "kafkajs.default": -1150701219,
+        "kafkajs.legacy": -2070747097,
+        "kafka_python.default": -1150701219,
+        "ref.murmur2": -1150701219
+      },
+      "crc32": 1058707068,
+      "fnv1a": 1842039314,
+      "partitions": {
+        "6": {
+          "java.default": 5,
+          "kafkajs.default": 5,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 5,
+          "librdkafka.murmur2": 5,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": 0,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 5,
+          "ref.murmur2": 5,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": 0
+        },
+        "12": {
+          "java.default": 5,
+          "kafkajs.default": 5,
+          "kafkajs.legacy": 7,
+          "librdkafka.murmur2_random": 5,
+          "librdkafka.murmur2": 5,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": 0,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 5,
+          "ref.murmur2": 5,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": 0
+        }
+      }
+    },
+    {
+      "id": "utf8-cyrillic",
+      "encoding": "utf8",
+      "value": "ключ-42",
+      "key_hex": "d0bad0bbd18ed1872d3432",
+      "hashes": {
+        "java.default": -1352945481,
+        "kafkajs.default": -1352945481,
+        "kafkajs.legacy": 1353802083,
+        "kafka_python.default": -1352945481,
+        "ref.murmur2": -1352945481
+      },
+      "crc32": 3437894553,
+      "fnv1a": 549434842,
+      "partitions": {
+        "6": {
+          "java.default": 5,
+          "kafkajs.default": 5,
+          "kafkajs.legacy": 3,
+          "librdkafka.murmur2_random": 5,
+          "librdkafka.murmur2": 5,
+          "librdkafka.consistent": 3,
+          "librdkafka.consistent_random": 3,
+          "librdkafka.fnv1a": 4,
+          "librdkafka.fnv1a_random": 4,
+          "kafka_python.default": 5,
+          "ref.murmur2": 5,
+          "ref.crc32_consistent": 3,
+          "ref.crc32_consistent_random": 3
+        },
+        "12": {
+          "java.default": 11,
+          "kafkajs.default": 11,
+          "kafkajs.legacy": 3,
+          "librdkafka.murmur2_random": 11,
+          "librdkafka.murmur2": 11,
+          "librdkafka.consistent": 9,
+          "librdkafka.consistent_random": 9,
+          "librdkafka.fnv1a": 10,
+          "librdkafka.fnv1a_random": 10,
+          "kafka_python.default": 11,
+          "ref.murmur2": 11,
+          "ref.crc32_consistent": 9,
+          "ref.crc32_consistent_random": 9
+        }
+      }
+    },
+    {
+      "id": "utf8-cjk",
+      "encoding": "utf8",
+      "value": "顧客-42",
+      "key_hex": "e9a1a7e5aea22d3432",
+      "hashes": {
+        "java.default": -987349940,
+        "kafkajs.default": -987349940,
+        "kafkajs.legacy": -458507948,
+        "kafka_python.default": -987349940,
+        "ref.murmur2": -987349940
+      },
+      "crc32": 3118670944,
+      "fnv1a": 942393808,
+      "partitions": {
+        "6": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 4,
+          "librdkafka.consistent_random": 4,
+          "librdkafka.fnv1a": 4,
+          "librdkafka.fnv1a_random": 4,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 4,
+          "ref.crc32_consistent_random": 4
+        },
+        "12": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 4,
+          "librdkafka.consistent_random": 4,
+          "librdkafka.fnv1a": 4,
+          "librdkafka.fnv1a_random": 4,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 4,
+          "ref.crc32_consistent_random": 4
+        }
+      }
+    },
+    {
+      "id": "utf8-emoji",
+      "encoding": "utf8",
+      "value": "🚀-42",
+      "key_hex": "f09f9a802d3432",
+      "hashes": {
+        "java.default": -77712144,
+        "kafkajs.default": -77712144,
+        "kafkajs.legacy": 1475753453,
+        "kafka_python.default": -77712144,
+        "ref.murmur2": -77712144
+      },
+      "crc32": 547733375,
+      "fnv1a": 834152045,
+      "partitions": {
+        "6": {
+          "java.default": 2,
+          "kafkajs.default": 2,
+          "kafkajs.legacy": 5,
+          "librdkafka.murmur2_random": 2,
+          "librdkafka.murmur2": 2,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 2,
+          "ref.murmur2": 2,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        },
+        "12": {
+          "java.default": 8,
+          "kafkajs.default": 8,
+          "kafkajs.legacy": 5,
+          "librdkafka.murmur2_random": 8,
+          "librdkafka.murmur2": 8,
+          "librdkafka.consistent": 11,
+          "librdkafka.consistent_random": 11,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 8,
+          "ref.murmur2": 8,
+          "ref.crc32_consistent": 11,
+          "ref.crc32_consistent_random": 11
+        }
+      }
+    },
+    {
+      "id": "utf8-long",
+      "encoding": "utf8",
+      "value": "customer-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "key_hex": "637573746f6d65722d78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+      "hashes": {
+        "java.default": -347401559,
+        "kafkajs.default": -347401559,
+        "kafkajs.legacy": 2000302453,
+        "kafka_python.default": -347401559,
+        "ref.murmur2": -347401559
+      },
+      "crc32": 322815410,
+      "fnv1a": 929504924,
+      "partitions": {
+        "6": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 2,
+          "librdkafka.consistent_random": 2,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 2,
+          "ref.crc32_consistent_random": 2
+        },
+        "12": {
+          "java.default": 9,
+          "kafkajs.default": 9,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 9,
+          "librdkafka.murmur2": 9,
+          "librdkafka.consistent": 2,
+          "librdkafka.consistent_random": 2,
+          "librdkafka.fnv1a": 8,
+          "librdkafka.fnv1a_random": 8,
+          "kafka_python.default": 9,
+          "ref.murmur2": 9,
+          "ref.crc32_consistent": 2,
+          "ref.crc32_consistent_random": 2
+        }
+      }
+    },
+    {
+      "id": "bytes-7",
+      "encoding": "bytes",
+      "value": "00010203040506",
+      "key_hex": "00010203040506",
+      "hashes": {
+        "java.default": -1488168820,
+        "kafkajs.default": -1488168820,
+        "kafkajs.legacy": -2049230412,
+        "kafka_python.default": -1488168820,
+        "ref.murmur2": -1488168820
+      },
+      "crc32": 2908228089,
+      "fnv1a": 459730552,
+      "partitions": {
+        "6": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 3,
+          "librdkafka.consistent_random": 3,
+          "librdkafka.fnv1a": 4,
+          "librdkafka.fnv1a_random": 4,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 3,
+          "ref.crc32_consistent_random": 3
+        },
+        "12": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 8,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 9,
+          "librdkafka.consistent_random": 9,
+          "librdkafka.fnv1a": 4,
+          "librdkafka.fnv1a_random": 4,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 9,
+          "ref.crc32_consistent_random": 9
+        }
+      }
+    },
+    {
+      "id": "bytes-4-nonzero",
+      "encoding": "bytes",
+      "value": "ff00ff00",
+      "key_hex": "ff00ff00",
+      "hashes": {
+        "java.default": -737492883,
+        "kafkajs.default": -737492883,
+        "kafkajs.legacy": 1857193316,
+        "kafka_python.default": -737492883,
+        "ref.murmur2": -737492883
+      },
+      "crc32": 1818567839,
+      "fnv1a": 1541507139,
+      "partitions": {
+        "6": {
+          "java.default": 5,
+          "kafkajs.default": 5,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 5,
+          "librdkafka.murmur2": 5,
+          "librdkafka.consistent": 5,
+          "librdkafka.consistent_random": 5,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 5,
+          "ref.murmur2": 5,
+          "ref.crc32_consistent": 5,
+          "ref.crc32_consistent_random": 5
+        },
+        "12": {
+          "java.default": 5,
+          "kafkajs.default": 5,
+          "kafkajs.legacy": 8,
+          "librdkafka.murmur2_random": 5,
+          "librdkafka.murmur2": 5,
+          "librdkafka.consistent": 11,
+          "librdkafka.consistent_random": 11,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 5,
+          "ref.murmur2": 5,
+          "ref.crc32_consistent": 11,
+          "ref.crc32_consistent_random": 11
+        }
+      }
+    },
+    {
+      "id": "bytes-1-nul",
+      "encoding": "bytes",
+      "value": "00",
+      "key_hex": "00",
+      "hashes": {
+        "java.default": 375494588,
+        "kafkajs.default": 375494588,
+        "kafkajs.legacy": 1963611669,
+        "kafka_python.default": 375494588,
+        "ref.murmur2": 375494588
+      },
+      "crc32": 3523407757,
+      "fnv1a": 84696351,
+      "partitions": {
+        "6": {
+          "java.default": 2,
+          "kafkajs.default": 2,
+          "kafkajs.legacy": 3,
+          "librdkafka.murmur2_random": 2,
+          "librdkafka.murmur2": 2,
+          "librdkafka.consistent": 1,
+          "librdkafka.consistent_random": 1,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 2,
+          "ref.murmur2": 2,
+          "ref.crc32_consistent": 1,
+          "ref.crc32_consistent_random": 1
+        },
+        "12": {
+          "java.default": 8,
+          "kafkajs.default": 8,
+          "kafkajs.legacy": 9,
+          "librdkafka.murmur2_random": 8,
+          "librdkafka.murmur2": 8,
+          "librdkafka.consistent": 1,
+          "librdkafka.consistent_random": 1,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 8,
+          "ref.murmur2": 8,
+          "ref.crc32_consistent": 1,
+          "ref.crc32_consistent_random": 1
+        }
+      }
+    },
+    {
+      "id": "int32-be-42",
+      "encoding": "int32_be",
+      "value": 42,
+      "key_hex": "0000002a",
+      "hashes": {
+        "java.default": 1606757304,
+        "kafkajs.default": 1606757304,
+        "kafkajs.legacy": 1429923444,
+        "kafka_python.default": 1606757304,
+        "ref.murmur2": 1606757304
+      },
+      "crc32": 4211021514,
+      "fnv1a": 831900711,
+      "partitions": {
+        "6": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": 0,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": 0
+        },
+        "12": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 6,
+          "librdkafka.consistent_random": 6,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 6,
+          "ref.crc32_consistent_random": 6
+        }
+      }
+    },
+    {
+      "id": "int32-le-42",
+      "encoding": "int32_le",
+      "value": 42,
+      "key_hex": "2a000000",
+      "hashes": {
+        "java.default": -1120597106,
+        "kafkajs.default": -1120597106,
+        "kafkajs.legacy": -175408363,
+        "kafka_python.default": -1120597106,
+        "ref.murmur2": -1120597106
+      },
+      "crc32": 4006318150,
+      "fnv1a": 1926778335,
+      "partitions": {
+        "6": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 4,
+          "librdkafka.consistent_random": 4,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 4,
+          "ref.crc32_consistent_random": 4
+        },
+        "12": {
+          "java.default": 6,
+          "kafkajs.default": 6,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 6,
+          "librdkafka.murmur2": 6,
+          "librdkafka.consistent": 10,
+          "librdkafka.consistent_random": 10,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 6,
+          "ref.murmur2": 6,
+          "ref.crc32_consistent": 10,
+          "ref.crc32_consistent_random": 10
+        }
+      }
+    },
+    {
+      "id": "int64-be-42",
+      "encoding": "int64_be",
+      "value": 42,
+      "key_hex": "000000000000002a",
+      "hashes": {
+        "java.default": 506863552,
+        "kafkajs.default": 506863552,
+        "kafkajs.legacy": -1443462417,
+        "kafka_python.default": 506863552,
+        "ref.murmur2": 506863552
+      },
+      "crc32": 3197703871,
+      "fnv1a": 2115942281,
+      "partitions": {
+        "6": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 5,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 1,
+          "librdkafka.consistent_random": 1,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 1,
+          "ref.crc32_consistent_random": 1
+        },
+        "12": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 11,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 7,
+          "librdkafka.consistent_random": 7,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 7,
+          "ref.crc32_consistent_random": 7
+        }
+      }
+    },
+    {
+      "id": "int64-le-neg7",
+      "encoding": "int64_le",
+      "value": -7,
+      "key_hex": "f9ffffffffffffff",
+      "hashes": {
+        "java.default": 1428771868,
+        "kafkajs.default": 1428771868,
+        "kafkajs.legacy": 2128281524,
+        "kafka_python.default": 1428771868,
+        "ref.murmur2": 1428771868
+      },
+      "crc32": 3878409883,
+      "fnv1a": 1659249125,
+      "partitions": {
+        "6": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 2,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 1,
+          "librdkafka.consistent_random": 1,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 1,
+          "ref.crc32_consistent_random": 1
+        },
+        "12": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 8,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 7,
+          "librdkafka.consistent_random": 7,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 7,
+          "ref.crc32_consistent_random": 7
+        }
+      }
+    },
+    {
+      "id": "int64-be-large",
+      "encoding": "int64_be",
+      "value": 1099511627776,
+      "key_hex": "0000010000000000",
+      "hashes": {
+        "java.default": 611698062,
+        "kafkajs.default": 611698062,
+        "kafkajs.legacy": -1606349056,
+        "kafka_python.default": 611698062,
+        "ref.murmur2": 611698062
+      },
+      "crc32": 2927496396,
+      "fnv1a": 1618249364,
+      "partitions": {
+        "6": {
+          "java.default": 0,
+          "kafkajs.default": 0,
+          "kafkajs.legacy": 4,
+          "librdkafka.murmur2_random": 0,
+          "librdkafka.murmur2": 0,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": 0,
+          "librdkafka.fnv1a": 2,
+          "librdkafka.fnv1a_random": 2,
+          "kafka_python.default": 0,
+          "ref.murmur2": 0,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": 0
+        },
+        "12": {
+          "java.default": 6,
+          "kafkajs.default": 6,
+          "kafkajs.legacy": 4,
+          "librdkafka.murmur2_random": 6,
+          "librdkafka.murmur2": 6,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": 0,
+          "librdkafka.fnv1a": 8,
+          "librdkafka.fnv1a_random": 8,
+          "kafka_python.default": 6,
+          "ref.murmur2": 6,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": 0
+        }
+      }
+    },
+    {
+      "id": "empty-encoder",
+      "encoding": "empty",
+      "value": null,
+      "key_hex": "",
+      "hashes": {
+        "java.default": 275646681,
+        "kafkajs.default": 275646681,
+        "kafkajs.legacy": 275646684,
+        "kafka_python.default": 275646681,
+        "ref.murmur2": 275646681
+      },
+      "crc32": 0,
+      "fnv1a": 2128831035,
+      "partitions": {
+        "6": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": null,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": null
+        },
+        "12": {
+          "java.default": 9,
+          "kafkajs.default": 9,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 9,
+          "librdkafka.murmur2": 9,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": null,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": 3,
+          "kafka_python.default": 9,
+          "ref.murmur2": 9,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": null
+        }
+      }
+    },
+    {
+      "id": "null-key",
+      "encoding": "null",
+      "value": null,
+      "key_hex": null,
+      "partitions": {
+        "6": {
+          "java.default": null,
+          "kafkajs.default": null,
+          "kafkajs.legacy": null,
+          "librdkafka.murmur2_random": null,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": null,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": null,
+          "kafka_python.default": null,
+          "ref.murmur2": null,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": null
+        },
+        "12": {
+          "java.default": null,
+          "kafkajs.default": null,
+          "kafkajs.legacy": null,
+          "librdkafka.murmur2_random": null,
+          "librdkafka.murmur2": 9,
+          "librdkafka.consistent": 0,
+          "librdkafka.consistent_random": null,
+          "librdkafka.fnv1a": 3,
+          "librdkafka.fnv1a_random": null,
+          "kafka_python.default": null,
+          "ref.murmur2": null,
+          "ref.crc32_consistent": 0,
+          "ref.crc32_consistent_random": null
+        }
+      }
+    },
+    {
+      "id": "avro-record-1001",
+      "encoding": "avro",
+      "value": {
+        "id": "customer-42"
+      },
+      "encoder": {
+        "encoding": "avro",
+        "schema_id": 1001
+      },
+      "key_hex": "00000003e916637573746f6d65722d3432",
+      "hashes": {
+        "java.default": 351982887,
+        "kafkajs.default": 351982887,
+        "kafkajs.legacy": -1513777015,
+        "kafka_python.default": 351982887,
+        "ref.murmur2": 351982887
+      },
+      "crc32": 1574793250,
+      "fnv1a": 750901020,
+      "partitions": {
+        "6": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 4,
+          "librdkafka.consistent_random": 4,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 4,
+          "ref.crc32_consistent_random": 4
+        },
+        "12": {
+          "java.default": 3,
+          "kafkajs.default": 3,
+          "kafkajs.legacy": 1,
+          "librdkafka.murmur2_random": 3,
+          "librdkafka.murmur2": 3,
+          "librdkafka.consistent": 10,
+          "librdkafka.consistent_random": 10,
+          "librdkafka.fnv1a": 0,
+          "librdkafka.fnv1a_random": 0,
+          "kafka_python.default": 3,
+          "ref.murmur2": 3,
+          "ref.crc32_consistent": 10,
+          "ref.crc32_consistent_random": 10
+        }
+      }
+    },
+    {
+      "id": "avro-string-2000",
+      "encoding": "avro",
+      "value": "customer-42",
+      "encoder": {
+        "encoding": "avro",
+        "schema_id": 2000
+      },
+      "key_hex": "00000007d016637573746f6d65722d3432",
+      "hashes": {
+        "java.default": -1796919490,
+        "kafkajs.default": -1796919490,
+        "kafkajs.legacy": 15078348,
+        "kafka_python.default": -1796919490,
+        "ref.murmur2": -1796919490
+      },
+      "crc32": 3298629886,
+      "fnv1a": 2138402213,
+      "partitions": {
+        "6": {
+          "java.default": 4,
+          "kafkajs.default": 4,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 4,
+          "librdkafka.murmur2": 4,
+          "librdkafka.consistent": 4,
+          "librdkafka.consistent_random": 4,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 4,
+          "ref.murmur2": 4,
+          "ref.crc32_consistent": 4,
+          "ref.crc32_consistent_random": 4
+        },
+        "12": {
+          "java.default": 10,
+          "kafkajs.default": 10,
+          "kafkajs.legacy": 0,
+          "librdkafka.murmur2_random": 10,
+          "librdkafka.murmur2": 10,
+          "librdkafka.consistent": 10,
+          "librdkafka.consistent_random": 10,
+          "librdkafka.fnv1a": 5,
+          "librdkafka.fnv1a_random": 5,
+          "kafka_python.default": 10,
+          "ref.murmur2": 10,
+          "ref.crc32_consistent": 10,
+          "ref.crc32_consistent_random": 10
+        }
+      }
+    }
+  ]
+}

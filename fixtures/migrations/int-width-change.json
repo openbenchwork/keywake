@@ -1,0 +1,45 @@
+{
+  "name": "int-width-change",
+  "description": "The business key is the same integer 42 but the producer migration widens it from big-endian int32 to big-endian int64. The serialized bytes (and therefore partition, for most keys) change even though the logical key did not.",
+  "topic": "accounts",
+  "old": {
+    "producer": "legacy int32 key serializer",
+    "partitioner": "java.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "int32_be"
+    }
+  },
+  "new": {
+    "producer": "new int64 key serializer",
+    "partitioner": "java.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "int64_be"
+    }
+  },
+  "keys": [
+    {
+      "id": "account-42",
+      "value": 42
+    }
+  ],
+  "expected": {
+    "verdict": "hazard",
+    "keys": [
+      {
+        "id": "account-42",
+        "old_key_hex": "0000002a",
+        "new_key_hex": "000000000000002a",
+        "key_bytes_equal": false,
+        "old_partition": 0,
+        "new_partition": 4,
+        "tombstone_outcome": "ineffective",
+        "tombstone_causes": [
+          "key_bytes_changed"
+        ],
+        "update_outcome": "stranded"
+      }
+    ]
+  }
+}

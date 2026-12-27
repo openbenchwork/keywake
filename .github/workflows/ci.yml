@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: unit (offline tests + lint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Sync Python environment
+        run: uv sync --frozen --extra dev
+      - name: Lint
+        run: uv run ruff check .
+      - name: Offline tests
+        run: uv run pytest -m "not live" -q
+
+  live:
+    name: live (pinned drivers + tests + report reproducibility)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Cache pinned driver runtime
+        uses: actions/cache@v4
+        with:
+          path: |
+            .runtime/downloads
+            .runtime/node
+            .runtime/nodejs
+            .runtime/jdk
+            .runtime/jars
+            .runtime/librdkafka
+            .runtime/classes
+          key: keywake-runtime-v1-${{ runner.os }}-node22.24.0-jdk21.0.13.1-kafka3.9.2-rdk2.16.0
+      - name: Sync Python environment
+        run: uv sync --frozen --extra dev
+      - name: Build pinned runtime (Node 22.24.0 + kafkajs 2.2.4, JDK 21 + kafka-clients 3.9.2, librdkafka 2.16.0)
+        run: bash scripts/setup_runtime.sh
+      - name: Show drivers
+        run: uv run keywake drivers
+      - name: Verify reference vectors
+        run: uv run keywake verify-vectors
+      - name: Run all tests (offline + live)
+        run: uv run pytest -q
+      - name: Regenerate fixtures and reports and assert they are reproducible
+        run: |
+          uv run python experiments/run_all.py
+          git diff --exit-code -- \
+            fixtures/vectors/reference_vectors.json \
+            reports/benchmark_100k.json \
+            reports/benchmark_100k_partition_matrix.csv \
+            reports/benchmark_100k.md \
+            reports/fixture_results.json \
+            reports/fixture_results.md \
+            reports/edge_cases.json \
+            reports/edge_cases.md
+          test -z "$(git status --porcelain)"

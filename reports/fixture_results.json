@@ -1,0 +1,3144 @@
+{
+  "format": "keywake-fixture-results-v1",
+  "tool": {
+    "name": "keywake",
+    "version": "0.1.0"
+  },
+  "fixtures": [
+    {
+      "fixture": "avro-schema-id-bump.json",
+      "report": {
+        "name": "avro-schema-id-bump",
+        "description": "Same logical key and same Avro record schema, but the schema is re-registered under a new local schema ID (for example a new subject or registry). Confluent wire format prefixes every key with 0x00 + schema ID, so the serialized key bytes change while the schema compatibility check still passes; tombstones no longer match old keys.",
+        "topic": "customers",
+        "old": {
+          "producer": "Confluent-style Avro producer, schema ID 1001",
+          "partitioner": "java.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "avro",
+            "schema_id": 1001
+          },
+          "encoder_description": "avro(schema_id=1001)"
+        },
+        "new": {
+          "producer": "Confluent-style Avro producer, schema ID 1002",
+          "partitioner": "java.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "avro",
+            "schema_id": 1002
+          },
+          "encoder_description": "avro(schema_id=1002)"
+        },
+        "partitioners": [
+          {
+            "impl": "java.default",
+            "label": "Apache Kafka Java client 3.9.2 DefaultPartitioner (keyed path)",
+            "upstream": "org.apache.kafka.clients.producer.internals.BuiltInPartitioner.partitionForKey",
+            "backend": "java",
+            "null_key": "indeterminate (sticky partition cache)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "java",
+              "jdk": "21.0.13.1",
+              "kafka_clients": "3.9.2"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 1,
+          "hazards": 1,
+          "bytes_identical": 0,
+          "bytes_differ": 1,
+          "routing_deterministic": 1,
+          "routing_indeterminate": 0,
+          "tombstone_effective": 0,
+          "tombstone_ineffective": 1,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 0,
+          "update_stranded": 1,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "key_bytes_changed": 1
+          },
+          "verdict": "hazard"
+        },
+        "verdict": "hazard",
+        "keys": [
+          {
+            "id": "customer-42",
+            "value_preview": "{\"id\": \"customer-42\"}",
+            "old_key_hex": "00000003e916637573746f6d65722d3432",
+            "new_key_hex": "00000003ea16637573746f6d65722d3432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": false,
+            "old_partition": 3,
+            "new_partition": 2,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "key_bytes_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "00000003e916637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "key_bytes_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "00000003e916637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 2,
+                  "key_hex": "00000003ea16637573746f6d65722d3432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "serialized key bytes differ (old 00000003e916637573746f6d65722d3432, new 00000003ea16637573746f6d65722d3432); the tombstone cannot supersede the old key bytes in any partition",
+            "update_explanation": "serialized key bytes differ, so the update is compacted as a different key and the old value survives alongside it",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "hazard",
+          "keys": [
+            {
+              "id": "customer-42",
+              "value_preview": "{\"id\": \"customer-42\"}",
+              "old_key_hex": "00000003e916637573746f6d65722d3432",
+              "new_key_hex": "00000003ea16637573746f6d65722d3432",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": false,
+              "old_partition": 3,
+              "new_partition": 2,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "ineffective",
+              "tombstone_effective": "no",
+              "tombstone_causes": [
+                "key_bytes_changed"
+              ],
+              "chance_effective": 0.0,
+              "compacted_old_value_survives": true,
+              "tombstone_compaction": {
+                "old_value_survives": true,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "dropped_tombstones": 1,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 3,
+                    "key_hex": "00000003e916637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "update_outcome": "stranded",
+              "update_causes": [
+                "key_bytes_changed"
+              ],
+              "update_old_value_survives": true,
+              "update_compaction": {
+                "old_value_survives": true,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 3,
+                    "key_hex": "00000003e916637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  },
+                  {
+                    "offset": 1,
+                    "partition": 2,
+                    "key_hex": "00000003ea16637573746f6d65722d3432",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "serialized key bytes differ (old 00000003e916637573746f6d65722d3432, new 00000003ea16637573746f6d65722d3432); the tombstone cannot supersede the old key bytes in any partition",
+              "update_explanation": "serialized key bytes differ, so the update is compacted as a different key and the old value survives alongside it",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "avro-schema-id-bump",
+            "description": "Same logical key and same Avro record schema, but the schema is re-registered under a new local schema ID (for example a new subject or registry). Confluent wire format prefixes every key with 0x00 + schema ID, so the serialized key bytes change while the schema compatibility check still passes; tombstones no longer match old keys.",
+            "topic": "customers",
+            "old": {
+              "producer": "Confluent-style Avro producer, schema ID 1001",
+              "partitioner": "java.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "avro",
+                "schema_id": 1001
+              }
+            },
+            "new": {
+              "producer": "Confluent-style Avro producer, schema ID 1002",
+              "partitioner": "java.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "avro",
+                "schema_id": 1002
+              }
+            },
+            "schemas": {
+              "1001": {
+                "type": "record",
+                "name": "CustomerKey",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "string"
+                  }
+                ]
+              },
+              "1002": {
+                "type": "record",
+                "name": "CustomerKey",
+                "fields": [
+                  {
+                    "name": "id",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "keys": [
+              {
+                "id": "customer-42",
+                "value": {
+                  "id": "customer-42"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "int-width-change.json",
+      "report": {
+        "name": "int-width-change",
+        "description": "The business key is the same integer 42 but the producer migration widens it from big-endian int32 to big-endian int64. The serialized bytes (and therefore partition, for most keys) change even though the logical key did not.",
+        "topic": "accounts",
+        "old": {
+          "producer": "legacy int32 key serializer",
+          "partitioner": "java.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "int32_be"
+          },
+          "encoder_description": "int32_be"
+        },
+        "new": {
+          "producer": "new int64 key serializer",
+          "partitioner": "java.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "int64_be"
+          },
+          "encoder_description": "int64_be"
+        },
+        "partitioners": [
+          {
+            "impl": "java.default",
+            "label": "Apache Kafka Java client 3.9.2 DefaultPartitioner (keyed path)",
+            "upstream": "org.apache.kafka.clients.producer.internals.BuiltInPartitioner.partitionForKey",
+            "backend": "java",
+            "null_key": "indeterminate (sticky partition cache)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "java",
+              "jdk": "21.0.13.1",
+              "kafka_clients": "3.9.2"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 1,
+          "hazards": 1,
+          "bytes_identical": 0,
+          "bytes_differ": 1,
+          "routing_deterministic": 1,
+          "routing_indeterminate": 0,
+          "tombstone_effective": 0,
+          "tombstone_ineffective": 1,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 0,
+          "update_stranded": 1,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "key_bytes_changed": 1
+          },
+          "verdict": "hazard"
+        },
+        "verdict": "hazard",
+        "keys": [
+          {
+            "id": "account-42",
+            "value_preview": "42",
+            "old_key_hex": "0000002a",
+            "new_key_hex": "000000000000002a",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": false,
+            "old_partition": 0,
+            "new_partition": 4,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "key_bytes_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "0000002a",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "key_bytes_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "0000002a",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 4,
+                  "key_hex": "000000000000002a",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "serialized key bytes differ (old 0000002a, new 000000000000002a); the tombstone cannot supersede the old key bytes in any partition",
+            "update_explanation": "serialized key bytes differ, so the update is compacted as a different key and the old value survives alongside it",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "hazard",
+          "keys": [
+            {
+              "id": "account-42",
+              "value_preview": "42",
+              "old_key_hex": "0000002a",
+              "new_key_hex": "000000000000002a",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": false,
+              "old_partition": 0,
+              "new_partition": 4,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "ineffective",
+              "tombstone_effective": "no",
+              "tombstone_causes": [
+                "key_bytes_changed"
+              ],
+              "chance_effective": 0.0,
+              "compacted_old_value_survives": true,
+              "tombstone_compaction": {
+                "old_value_survives": true,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "dropped_tombstones": 1,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 0,
+                    "key_hex": "0000002a",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "update_outcome": "stranded",
+              "update_causes": [
+                "key_bytes_changed"
+              ],
+              "update_old_value_survives": true,
+              "update_compaction": {
+                "old_value_survives": true,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 0,
+                    "key_hex": "0000002a",
+                    "value": "old-value",
+                    "tombstone": false
+                  },
+                  {
+                    "offset": 1,
+                    "partition": 4,
+                    "key_hex": "000000000000002a",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "serialized key bytes differ (old 0000002a, new 000000000000002a); the tombstone cannot supersede the old key bytes in any partition",
+              "update_explanation": "serialized key bytes differ, so the update is compacted as a different key and the old value survives alongside it",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "int-width-change",
+            "description": "The business key is the same integer 42 but the producer migration widens it from big-endian int32 to big-endian int64. The serialized bytes (and therefore partition, for most keys) change even though the logical key did not.",
+            "topic": "accounts",
+            "old": {
+              "producer": "legacy int32 key serializer",
+              "partitioner": "java.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "int32_be"
+              }
+            },
+            "new": {
+              "producer": "new int64 key serializer",
+              "partitioner": "java.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "int64_be"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "account-42",
+                "value": 42
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "java-default-to-librdkafka-default.json",
+      "report": {
+        "name": "java-default-to-librdkafka-default",
+        "description": "A Java producer (murmur2) is replaced by a librdkafka-based producer left on its default partitioner (consistent_random, CRC32). Identical key bytes route to different partitions; this is the classic Confluent 'standardized hashing' mismatch.",
+        "topic": "orders",
+        "old": {
+          "producer": "Apache Kafka Java client 3.9.2",
+          "partitioner": "java.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "new": {
+          "producer": "librdkafka 2.16.0 default (consistent_random)",
+          "partitioner": "librdkafka.consistent_random",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "partitioners": [
+          {
+            "impl": "java.default",
+            "label": "Apache Kafka Java client 3.9.2 DefaultPartitioner (keyed path)",
+            "upstream": "org.apache.kafka.clients.producer.internals.BuiltInPartitioner.partitionForKey",
+            "backend": "java",
+            "null_key": "indeterminate (sticky partition cache)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "java",
+              "jdk": "21.0.13.1",
+              "kafka_clients": "3.9.2"
+            }
+          },
+          {
+            "impl": "librdkafka.consistent_random",
+            "label": "librdkafka 2.16.0 consistent_random (librdkafka default: CRC32)",
+            "upstream": "rd_kafka_msg_partitioner_consistent_random in librdkafka",
+            "backend": "native",
+            "null_key": "indeterminate (random)",
+            "empty_key": "indeterminate (random)",
+            "driver": {
+              "backend": "librdkafka",
+              "version": "2.16.0"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 1,
+          "hazards": 1,
+          "bytes_identical": 1,
+          "bytes_differ": 0,
+          "routing_deterministic": 1,
+          "routing_indeterminate": 0,
+          "tombstone_effective": 0,
+          "tombstone_ineffective": 1,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 0,
+          "update_stranded": 1,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "partitioner_changed": 1
+          },
+          "verdict": "hazard"
+        },
+        "verdict": "hazard",
+        "keys": [
+          {
+            "id": "my_key_1",
+            "value_preview": "my_key_1",
+            "old_key_hex": "6d795f6b65795f31",
+            "new_key_hex": "6d795f6b65795f31",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 0,
+            "new_partition": 2,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "6d795f6b65795f31",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "6d795f6b65795f31",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 2,
+                  "key_hex": "6d795f6b65795f31",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (java.default -> librdkafka.consistent_random) with the same key bytes: old partition 0, new partition 2 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 0, new 2); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "hazard",
+          "keys": [
+            {
+              "id": "my_key_1",
+              "value_preview": "my_key_1",
+              "old_key_hex": "6d795f6b65795f31",
+              "new_key_hex": "6d795f6b65795f31",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 0,
+              "new_partition": 2,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "ineffective",
+              "tombstone_effective": "no",
+              "tombstone_causes": [
+                "partitioner_changed"
+              ],
+              "chance_effective": 0.0,
+              "compacted_old_value_survives": true,
+              "tombstone_compaction": {
+                "old_value_survives": true,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "dropped_tombstones": 1,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 0,
+                    "key_hex": "6d795f6b65795f31",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "update_outcome": "stranded",
+              "update_causes": [
+                "partitioner_changed"
+              ],
+              "update_old_value_survives": true,
+              "update_compaction": {
+                "old_value_survives": true,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 0,
+                    "key_hex": "6d795f6b65795f31",
+                    "value": "old-value",
+                    "tombstone": false
+                  },
+                  {
+                    "offset": 1,
+                    "partition": 2,
+                    "key_hex": "6d795f6b65795f31",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "partitioner changed (java.default -> librdkafka.consistent_random) with the same key bytes: old partition 0, new partition 2 (6 / 6 partitions); the tombstone lands in a different partition",
+              "update_explanation": "same key bytes route to different partitions (old 0, new 2); compaction keeps the old value in one partition and the new value in the other",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "java-default-to-librdkafka-default",
+            "description": "A Java producer (murmur2) is replaced by a librdkafka-based producer left on its default partitioner (consistent_random, CRC32). Identical key bytes route to different partitions; this is the classic Confluent 'standardized hashing' mismatch.",
+            "topic": "orders",
+            "old": {
+              "producer": "Apache Kafka Java client 3.9.2",
+              "partitioner": "java.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "new": {
+              "producer": "librdkafka 2.16.0 default (consistent_random)",
+              "partitioner": "librdkafka.consistent_random",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "my_key_1",
+                "value": "my_key_1"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "java-to-kafkajs-default-pass.json",
+      "report": {
+        "name": "java-to-kafkajs-default-pass",
+        "description": "Control fixture: moving from the Java producer to KafkaJS 2.2.4 DefaultPartitioner with unchanged UTF-8 keys keeps both key bytes and partitions identical, so tombstones and updates supersede correctly.",
+        "topic": "customers",
+        "old": {
+          "producer": "Apache Kafka Java client 3.9.2",
+          "partitioner": "java.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "new": {
+          "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+          "partitioner": "kafkajs.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "partitioners": [
+          {
+            "impl": "java.default",
+            "label": "Apache Kafka Java client 3.9.2 DefaultPartitioner (keyed path)",
+            "upstream": "org.apache.kafka.clients.producer.internals.BuiltInPartitioner.partitionForKey",
+            "backend": "java",
+            "null_key": "indeterminate (sticky partition cache)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "java",
+              "jdk": "21.0.13.1",
+              "kafka_clients": "3.9.2"
+            }
+          },
+          {
+            "impl": "kafkajs.default",
+            "label": "KafkaJS 2.2.4 DefaultPartitioner (Java-compatible, default since 2.0.0)",
+            "upstream": "kafkajs/src/producer/partitioners/default (Long-based murmur2)",
+            "backend": "node",
+            "null_key": "indeterminate (counter with random seed)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "kafkajs",
+              "kafkajs": "2.2.4",
+              "node": "v22.24.0"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 7,
+          "hazards": 0,
+          "bytes_identical": 7,
+          "bytes_differ": 0,
+          "routing_deterministic": 7,
+          "routing_indeterminate": 0,
+          "tombstone_effective": 7,
+          "tombstone_ineffective": 0,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 7,
+          "update_stranded": 0,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {},
+          "verdict": "pass"
+        },
+        "verdict": "pass",
+        "keys": [
+          {
+            "id": "my_key_1",
+            "value_preview": "my_key_1",
+            "old_key_hex": "6d795f6b65795f31",
+            "new_key_hex": "6d795f6b65795f31",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 0,
+            "new_partition": 0,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 0,
+                  "key_hex": "6d795f6b65795f31",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 0; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 0; compaction keeps only the new value",
+            "hazard": false
+          },
+          {
+            "id": "my_key_2",
+            "value_preview": "my_key_2",
+            "old_key_hex": "6d795f6b65795f32",
+            "new_key_hex": "6d795f6b65795f32",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 4,
+            "new_partition": 4,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 4,
+                  "key_hex": "6d795f6b65795f32",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 4; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 4; compaction keeps only the new value",
+            "hazard": false
+          },
+          {
+            "id": "my_key_3",
+            "value_preview": "my_key_3",
+            "old_key_hex": "6d795f6b65795f33",
+            "new_key_hex": "6d795f6b65795f33",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 5,
+            "new_partition": 5,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 5,
+                  "key_hex": "6d795f6b65795f33",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 5; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 5; compaction keeps only the new value",
+            "hazard": false
+          },
+          {
+            "id": "my_key_4",
+            "value_preview": "my_key_4",
+            "old_key_hex": "6d795f6b65795f34",
+            "new_key_hex": "6d795f6b65795f34",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 2,
+            "new_partition": 2,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 2,
+                  "key_hex": "6d795f6b65795f34",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 2; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 2; compaction keeps only the new value",
+            "hazard": false
+          },
+          {
+            "id": "customer-42",
+            "value_preview": "customer-42",
+            "old_key_hex": "637573746f6d65722d3432",
+            "new_key_hex": "637573746f6d65722d3432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 3,
+            "new_partition": 3,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 3; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 3; compaction keeps only the new value",
+            "hazard": false
+          },
+          {
+            "id": "empty-key",
+            "value_preview": "",
+            "old_key_hex": "",
+            "new_key_hex": "",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 3,
+            "new_partition": 3,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 3,
+                  "key_hex": "",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 3; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 3; compaction keeps only the new value",
+            "hazard": false
+          },
+          {
+            "id": "utf8-é-42",
+            "value_preview": "cust-é-42",
+            "old_key_hex": "637573742dc3a92d3432",
+            "new_key_hex": "637573742dc3a92d3432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 5,
+            "new_partition": 5,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 5,
+                  "key_hex": "637573742dc3a92d3432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 5; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 5; compaction keeps only the new value",
+            "hazard": false
+          }
+        ],
+        "minimized": {
+          "verdict": "pass",
+          "keys": [
+            {
+              "id": "my_key_1",
+              "value_preview": "my_key_1",
+              "old_key_hex": "6d795f6b65795f31",
+              "new_key_hex": "6d795f6b65795f31",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 0,
+              "new_partition": 0,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "effective",
+              "tombstone_effective": "yes",
+              "tombstone_causes": [],
+              "chance_effective": 1.0,
+              "compacted_old_value_survives": false,
+              "tombstone_compaction": {
+                "old_value_survives": false,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "dropped_tombstones": 1,
+                "remaining": []
+              },
+              "update_outcome": "superseded",
+              "update_causes": [],
+              "update_old_value_survives": false,
+              "update_compaction": {
+                "old_value_survives": false,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "remaining": [
+                  {
+                    "offset": 1,
+                    "partition": 0,
+                    "key_hex": "6d795f6b65795f31",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "identical key bytes and both producers route deterministically to partition 0; the tombstone supersedes the old value after compaction",
+              "update_explanation": "identical key bytes and partition 0; compaction keeps only the new value",
+              "hazard": false
+            },
+            {
+              "id": "my_key_2",
+              "value_preview": "my_key_2",
+              "old_key_hex": "6d795f6b65795f32",
+              "new_key_hex": "6d795f6b65795f32",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 4,
+              "new_partition": 4,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "effective",
+              "tombstone_effective": "yes",
+              "tombstone_causes": [],
+              "chance_effective": 1.0,
+              "compacted_old_value_survives": false,
+              "tombstone_compaction": {
+                "old_value_survives": false,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "dropped_tombstones": 1,
+                "remaining": []
+              },
+              "update_outcome": "superseded",
+              "update_causes": [],
+              "update_old_value_survives": false,
+              "update_compaction": {
+                "old_value_survives": false,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "remaining": [
+                  {
+                    "offset": 1,
+                    "partition": 4,
+                    "key_hex": "6d795f6b65795f32",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "identical key bytes and both producers route deterministically to partition 4; the tombstone supersedes the old value after compaction",
+              "update_explanation": "identical key bytes and partition 4; compaction keeps only the new value",
+              "hazard": false
+            },
+            {
+              "id": "my_key_3",
+              "value_preview": "my_key_3",
+              "old_key_hex": "6d795f6b65795f33",
+              "new_key_hex": "6d795f6b65795f33",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 5,
+              "new_partition": 5,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "effective",
+              "tombstone_effective": "yes",
+              "tombstone_causes": [],
+              "chance_effective": 1.0,
+              "compacted_old_value_survives": false,
+              "tombstone_compaction": {
+                "old_value_survives": false,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "dropped_tombstones": 1,
+                "remaining": []
+              },
+              "update_outcome": "superseded",
+              "update_causes": [],
+              "update_old_value_survives": false,
+              "update_compaction": {
+                "old_value_survives": false,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "remaining": [
+                  {
+                    "offset": 1,
+                    "partition": 5,
+                    "key_hex": "6d795f6b65795f33",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "identical key bytes and both producers route deterministically to partition 5; the tombstone supersedes the old value after compaction",
+              "update_explanation": "identical key bytes and partition 5; compaction keeps only the new value",
+              "hazard": false
+            },
+            {
+              "id": "my_key_4",
+              "value_preview": "my_key_4",
+              "old_key_hex": "6d795f6b65795f34",
+              "new_key_hex": "6d795f6b65795f34",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 2,
+              "new_partition": 2,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "effective",
+              "tombstone_effective": "yes",
+              "tombstone_causes": [],
+              "chance_effective": 1.0,
+              "compacted_old_value_survives": false,
+              "tombstone_compaction": {
+                "old_value_survives": false,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "dropped_tombstones": 1,
+                "remaining": []
+              },
+              "update_outcome": "superseded",
+              "update_causes": [],
+              "update_old_value_survives": false,
+              "update_compaction": {
+                "old_value_survives": false,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "remaining": [
+                  {
+                    "offset": 1,
+                    "partition": 2,
+                    "key_hex": "6d795f6b65795f34",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "identical key bytes and both producers route deterministically to partition 2; the tombstone supersedes the old value after compaction",
+              "update_explanation": "identical key bytes and partition 2; compaction keeps only the new value",
+              "hazard": false
+            },
+            {
+              "id": "customer-42",
+              "value_preview": "customer-42",
+              "old_key_hex": "637573746f6d65722d3432",
+              "new_key_hex": "637573746f6d65722d3432",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 3,
+              "new_partition": 3,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "effective",
+              "tombstone_effective": "yes",
+              "tombstone_causes": [],
+              "chance_effective": 1.0,
+              "compacted_old_value_survives": false,
+              "tombstone_compaction": {
+                "old_value_survives": false,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "dropped_tombstones": 1,
+                "remaining": []
+              },
+              "update_outcome": "superseded",
+              "update_causes": [],
+              "update_old_value_survives": false,
+              "update_compaction": {
+                "old_value_survives": false,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "remaining": [
+                  {
+                    "offset": 1,
+                    "partition": 3,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "identical key bytes and both producers route deterministically to partition 3; the tombstone supersedes the old value after compaction",
+              "update_explanation": "identical key bytes and partition 3; compaction keeps only the new value",
+              "hazard": false
+            },
+            {
+              "id": "empty-key",
+              "value_preview": "",
+              "old_key_hex": "",
+              "new_key_hex": "",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 3,
+              "new_partition": 3,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "effective",
+              "tombstone_effective": "yes",
+              "tombstone_causes": [],
+              "chance_effective": 1.0,
+              "compacted_old_value_survives": false,
+              "tombstone_compaction": {
+                "old_value_survives": false,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "dropped_tombstones": 1,
+                "remaining": []
+              },
+              "update_outcome": "superseded",
+              "update_causes": [],
+              "update_old_value_survives": false,
+              "update_compaction": {
+                "old_value_survives": false,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "remaining": [
+                  {
+                    "offset": 1,
+                    "partition": 3,
+                    "key_hex": "",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "identical key bytes and both producers route deterministically to partition 3; the tombstone supersedes the old value after compaction",
+              "update_explanation": "identical key bytes and partition 3; compaction keeps only the new value",
+              "hazard": false
+            },
+            {
+              "id": "utf8-é-42",
+              "value_preview": "cust-é-42",
+              "old_key_hex": "637573742dc3a92d3432",
+              "new_key_hex": "637573742dc3a92d3432",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 5,
+              "new_partition": 5,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "effective",
+              "tombstone_effective": "yes",
+              "tombstone_causes": [],
+              "chance_effective": 1.0,
+              "compacted_old_value_survives": false,
+              "tombstone_compaction": {
+                "old_value_survives": false,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "dropped_tombstones": 1,
+                "remaining": []
+              },
+              "update_outcome": "superseded",
+              "update_causes": [],
+              "update_old_value_survives": false,
+              "update_compaction": {
+                "old_value_survives": false,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 1,
+                "remaining": [
+                  {
+                    "offset": 1,
+                    "partition": 5,
+                    "key_hex": "637573742dc3a92d3432",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "identical key bytes and both producers route deterministically to partition 5; the tombstone supersedes the old value after compaction",
+              "update_explanation": "identical key bytes and partition 5; compaction keeps only the new value",
+              "hazard": false
+            }
+          ],
+          "config": {
+            "name": "java-to-kafkajs-default-pass",
+            "description": "Control fixture: moving from the Java producer to KafkaJS 2.2.4 DefaultPartitioner with unchanged UTF-8 keys keeps both key bytes and partitions identical, so tombstones and updates supersede correctly.",
+            "topic": "customers",
+            "old": {
+              "producer": "Apache Kafka Java client 3.9.2",
+              "partitioner": "java.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "new": {
+              "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+              "partitioner": "kafkajs.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "my_key_1",
+                "value": "my_key_1"
+              },
+              {
+                "id": "my_key_2",
+                "value": "my_key_2"
+              },
+              {
+                "id": "my_key_3",
+                "value": "my_key_3"
+              },
+              {
+                "id": "my_key_4",
+                "value": "my_key_4"
+              },
+              {
+                "id": "customer-42",
+                "value": "customer-42"
+              },
+              {
+                "id": "empty-key",
+                "value": ""
+              },
+              {
+                "id": "utf8-é-42",
+                "value": "cust-é-42"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "kafkajs-2.0-legacy-to-default.json",
+      "report": {
+        "name": "kafkajs-2.0-legacy-to-default",
+        "description": "Upgrading KafkaJS from 1.x (LegacyPartitioner) to 2.x (DefaultPartitioner) with unchanged UTF-8 key serialization. Both producers write the same bytes, but the legacy JS-number murmur2 routes some keys to a different partition, so a post-upgrade tombstone does not reach the old record.",
+        "topic": "customers",
+        "old": {
+          "producer": "kafkajs 1.x style (LegacyPartitioner)",
+          "partitioner": "kafkajs.legacy",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "new": {
+          "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+          "partitioner": "kafkajs.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "partitioners": [
+          {
+            "impl": "kafkajs.legacy",
+            "label": "KafkaJS 2.2.4 LegacyPartitioner (pre-2.0 default)",
+            "upstream": "kafkajs/src/producer/partitioners/legacy (JS Number arithmetic murmur2)",
+            "backend": "node",
+            "null_key": "indeterminate (counter with random seed)",
+            "empty_key": "legacy murmur2(empty) % n",
+            "driver": {
+              "backend": "kafkajs",
+              "kafkajs": "2.2.4",
+              "node": "v22.24.0"
+            }
+          },
+          {
+            "impl": "kafkajs.default",
+            "label": "KafkaJS 2.2.4 DefaultPartitioner (Java-compatible, default since 2.0.0)",
+            "upstream": "kafkajs/src/producer/partitioners/default (Long-based murmur2)",
+            "backend": "node",
+            "null_key": "indeterminate (counter with random seed)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "kafkajs",
+              "kafkajs": "2.2.4",
+              "node": "v22.24.0"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 1,
+          "hazards": 1,
+          "bytes_identical": 1,
+          "bytes_differ": 0,
+          "routing_deterministic": 1,
+          "routing_indeterminate": 0,
+          "tombstone_effective": 0,
+          "tombstone_ineffective": 1,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 0,
+          "update_stranded": 1,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "partitioner_changed": 1
+          },
+          "verdict": "hazard"
+        },
+        "verdict": "hazard",
+        "keys": [
+          {
+            "id": "customer-42",
+            "value_preview": "customer-42",
+            "old_key_hex": "637573746f6d65722d3432",
+            "new_key_hex": "637573746f6d65722d3432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 2,
+            "new_partition": 3,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 2,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 2,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 2, new partition 3 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 2, new 3); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "hazard",
+          "keys": [
+            {
+              "id": "customer-42",
+              "value_preview": "customer-42",
+              "old_key_hex": "637573746f6d65722d3432",
+              "new_key_hex": "637573746f6d65722d3432",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 2,
+              "new_partition": 3,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "ineffective",
+              "tombstone_effective": "no",
+              "tombstone_causes": [
+                "partitioner_changed"
+              ],
+              "chance_effective": 0.0,
+              "compacted_old_value_survives": true,
+              "tombstone_compaction": {
+                "old_value_survives": true,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "dropped_tombstones": 1,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 2,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "update_outcome": "stranded",
+              "update_causes": [
+                "partitioner_changed"
+              ],
+              "update_old_value_survives": true,
+              "update_compaction": {
+                "old_value_survives": true,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 2,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  },
+                  {
+                    "offset": 1,
+                    "partition": 3,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 2, new partition 3 (6 / 6 partitions); the tombstone lands in a different partition",
+              "update_explanation": "same key bytes route to different partitions (old 2, new 3); compaction keeps the old value in one partition and the new value in the other",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "kafkajs-2.0-legacy-to-default",
+            "description": "Upgrading KafkaJS from 1.x (LegacyPartitioner) to 2.x (DefaultPartitioner) with unchanged UTF-8 key serialization. Both producers write the same bytes, but the legacy JS-number murmur2 routes some keys to a different partition, so a post-upgrade tombstone does not reach the old record.",
+            "topic": "customers",
+            "old": {
+              "producer": "kafkajs 1.x style (LegacyPartitioner)",
+              "partitioner": "kafkajs.legacy",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "new": {
+              "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+              "partitioner": "kafkajs.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "customer-42",
+                "value": "customer-42"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "kafkajs-2.0-upgrade-service.json",
+      "report": {
+        "name": "kafkajs-2.0-upgrade-service",
+        "description": "A realistic multi-key KafkaJS 1.x -> 2.x producer upgrade for one service topic. Some keys happen to agree between LegacyPartitioner and DefaultPartitioner and pass; the rest are tombstones that miss the old partition. keywake's minimizer should reduce this to a single failing logical key.",
+        "topic": "customers",
+        "old": {
+          "producer": "kafkajs 1.x style (LegacyPartitioner)",
+          "partitioner": "kafkajs.legacy",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "new": {
+          "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+          "partitioner": "kafkajs.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "partitioners": [
+          {
+            "impl": "kafkajs.legacy",
+            "label": "KafkaJS 2.2.4 LegacyPartitioner (pre-2.0 default)",
+            "upstream": "kafkajs/src/producer/partitioners/legacy (JS Number arithmetic murmur2)",
+            "backend": "node",
+            "null_key": "indeterminate (counter with random seed)",
+            "empty_key": "legacy murmur2(empty) % n",
+            "driver": {
+              "backend": "kafkajs",
+              "kafkajs": "2.2.4",
+              "node": "v22.24.0"
+            }
+          },
+          {
+            "impl": "kafkajs.default",
+            "label": "KafkaJS 2.2.4 DefaultPartitioner (Java-compatible, default since 2.0.0)",
+            "upstream": "kafkajs/src/producer/partitioners/default (Long-based murmur2)",
+            "backend": "node",
+            "null_key": "indeterminate (counter with random seed)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "kafkajs",
+              "kafkajs": "2.2.4",
+              "node": "v22.24.0"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 8,
+          "hazards": 7,
+          "bytes_identical": 8,
+          "bytes_differ": 0,
+          "routing_deterministic": 8,
+          "routing_indeterminate": 0,
+          "tombstone_effective": 1,
+          "tombstone_ineffective": 7,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 1,
+          "update_stranded": 7,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "partitioner_changed": 7
+          },
+          "verdict": "hazard"
+        },
+        "verdict": "hazard",
+        "keys": [
+          {
+            "id": "customer-1",
+            "value_preview": "customer-1",
+            "old_key_hex": "637573746f6d65722d31",
+            "new_key_hex": "637573746f6d65722d31",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 0,
+            "new_partition": 3,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "637573746f6d65722d31",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "637573746f6d65722d31",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d31",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 0, new partition 3 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 0, new 3); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          },
+          {
+            "id": "customer-7",
+            "value_preview": "customer-7",
+            "old_key_hex": "637573746f6d65722d37",
+            "new_key_hex": "637573746f6d65722d37",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 3,
+            "new_partition": 1,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d37",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d37",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 1,
+                  "key_hex": "637573746f6d65722d37",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 3, new partition 1 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 3, new 1); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          },
+          {
+            "id": "customer-99",
+            "value_preview": "customer-99",
+            "old_key_hex": "637573746f6d65722d3939",
+            "new_key_hex": "637573746f6d65722d3939",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 4,
+            "new_partition": 4,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "effective",
+            "tombstone_effective": "yes",
+            "tombstone_causes": [],
+            "chance_effective": 1.0,
+            "compacted_old_value_survives": false,
+            "tombstone_compaction": {
+              "old_value_survives": false,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "dropped_tombstones": 1,
+              "remaining": []
+            },
+            "update_outcome": "superseded",
+            "update_causes": [],
+            "update_old_value_survives": false,
+            "update_compaction": {
+              "old_value_survives": false,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 1,
+              "remaining": [
+                {
+                  "offset": 1,
+                  "partition": 4,
+                  "key_hex": "637573746f6d65722d3939",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "identical key bytes and both producers route deterministically to partition 4; the tombstone supersedes the old value after compaction",
+            "update_explanation": "identical key bytes and partition 4; compaction keeps only the new value",
+            "hazard": false
+          },
+          {
+            "id": "customer-1001",
+            "value_preview": "customer-1001",
+            "old_key_hex": "637573746f6d65722d31303031",
+            "new_key_hex": "637573746f6d65722d31303031",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 3,
+            "new_partition": 1,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d31303031",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d31303031",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 1,
+                  "key_hex": "637573746f6d65722d31303031",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 3, new partition 1 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 3, new 1); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          },
+          {
+            "id": "customer-31337",
+            "value_preview": "customer-31337",
+            "old_key_hex": "637573746f6d65722d3331333337",
+            "new_key_hex": "637573746f6d65722d3331333337",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 1,
+            "new_partition": 5,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 1,
+                  "key_hex": "637573746f6d65722d3331333337",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 1,
+                  "key_hex": "637573746f6d65722d3331333337",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 5,
+                  "key_hex": "637573746f6d65722d3331333337",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 1, new partition 5 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 1, new 5); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          },
+          {
+            "id": "cust-é-42",
+            "value_preview": "cust-é-42",
+            "old_key_hex": "637573742dc3a92d3432",
+            "new_key_hex": "637573742dc3a92d3432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 1,
+            "new_partition": 5,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 1,
+                  "key_hex": "637573742dc3a92d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 1,
+                  "key_hex": "637573742dc3a92d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 5,
+                  "key_hex": "637573742dc3a92d3432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 1, new partition 5 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 1, new 5); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          },
+          {
+            "id": "acct:00000042",
+            "value_preview": "acct:00000042",
+            "old_key_hex": "616363743a3030303030303432",
+            "new_key_hex": "616363743a3030303030303432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 0,
+            "new_partition": 1,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "616363743a3030303030303432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 0,
+                  "key_hex": "616363743a3030303030303432",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 1,
+                  "key_hex": "616363743a3030303030303432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 0, new partition 1 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 0, new 1); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          },
+          {
+            "id": "customer-42",
+            "value_preview": "customer-42",
+            "old_key_hex": "637573746f6d65722d3432",
+            "new_key_hex": "637573746f6d65722d3432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 2,
+            "new_partition": 3,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partitioner_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 2,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partitioner_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 2,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 2, new partition 3 (6 / 6 partitions); the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 2, new 3); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "hazard",
+          "keys": [
+            {
+              "id": "customer-42",
+              "value_preview": "customer-42",
+              "old_key_hex": "637573746f6d65722d3432",
+              "new_key_hex": "637573746f6d65722d3432",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 2,
+              "new_partition": 3,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "ineffective",
+              "tombstone_effective": "no",
+              "tombstone_causes": [
+                "partitioner_changed"
+              ],
+              "chance_effective": 0.0,
+              "compacted_old_value_survives": true,
+              "tombstone_compaction": {
+                "old_value_survives": true,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "dropped_tombstones": 1,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 2,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "update_outcome": "stranded",
+              "update_causes": [
+                "partitioner_changed"
+              ],
+              "update_old_value_survives": true,
+              "update_compaction": {
+                "old_value_survives": true,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 2,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  },
+                  {
+                    "offset": 1,
+                    "partition": 3,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "partitioner changed (kafkajs.legacy -> kafkajs.default) with the same key bytes: old partition 2, new partition 3 (6 / 6 partitions); the tombstone lands in a different partition",
+              "update_explanation": "same key bytes route to different partitions (old 2, new 3); compaction keeps the old value in one partition and the new value in the other",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "kafkajs-2.0-upgrade-service",
+            "description": "A realistic multi-key KafkaJS 1.x -> 2.x producer upgrade for one service topic. Some keys happen to agree between LegacyPartitioner and DefaultPartitioner and pass; the rest are tombstones that miss the old partition. keywake's minimizer should reduce this to a single failing logical key.",
+            "topic": "customers",
+            "old": {
+              "producer": "kafkajs 1.x style (LegacyPartitioner)",
+              "partitioner": "kafkajs.legacy",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "new": {
+              "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+              "partitioner": "kafkajs.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "customer-42",
+                "value": "customer-42"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "keyed-to-keyless-tombstone.json",
+      "report": {
+        "name": "keyed-to-keyless-tombstone",
+        "description": "The old producer writes keyed customer records; the replacement emits a null key (for example, it drops the key when value is null). Kafka's log cleaner discards keyless records, so the keyless tombstone cannot delete the keyed record in any partition.",
+        "topic": "customers",
+        "old": {
+          "producer": "old keyed producer",
+          "partitioner": "kafkajs.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "new": {
+          "producer": "new producer that drops keys on deletes",
+          "partitioner": "kafkajs.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "null"
+          },
+          "encoder_description": "null"
+        },
+        "partitioners": [
+          {
+            "impl": "kafkajs.default",
+            "label": "KafkaJS 2.2.4 DefaultPartitioner (Java-compatible, default since 2.0.0)",
+            "upstream": "kafkajs/src/producer/partitioners/default (Long-based murmur2)",
+            "backend": "node",
+            "null_key": "indeterminate (counter with random seed)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "kafkajs",
+              "kafkajs": "2.2.4",
+              "node": "v22.24.0"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 1,
+          "hazards": 1,
+          "bytes_identical": 0,
+          "bytes_differ": 1,
+          "routing_deterministic": 0,
+          "routing_indeterminate": 1,
+          "tombstone_effective": 0,
+          "tombstone_ineffective": 1,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 0,
+          "update_stranded": 1,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "key_bytes_changed": 1,
+            "keyless_update": 1,
+            "tombstone_keyless": 1
+          },
+          "verdict": "hazard"
+        },
+        "verdict": "hazard",
+        "keys": [
+          {
+            "id": "customer-42",
+            "value_preview": "customer-42",
+            "old_key_hex": "637573746f6d65722d3432",
+            "new_key_hex": null,
+            "old_keyless": false,
+            "new_keyless": true,
+            "key_bytes_equal": false,
+            "old_partition": 3,
+            "new_partition": null,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "deterministic",
+            "routing_new": "indeterminate",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "key_bytes_changed",
+              "tombstone_keyless"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 1,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "key_bytes_changed",
+              "keyless_update"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": false,
+              "dropped_keyless": 1,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "new tombstone has a null key; the cleaner drops keyless records, so the keyed old value survives compaction",
+            "update_explanation": "new update has a null key and is dropped by compaction; the keyed old value survives",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "hazard",
+          "keys": [
+            {
+              "id": "customer-42",
+              "value_preview": "customer-42",
+              "old_key_hex": "637573746f6d65722d3432",
+              "new_key_hex": null,
+              "old_keyless": false,
+              "new_keyless": true,
+              "key_bytes_equal": false,
+              "old_partition": 3,
+              "new_partition": null,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "deterministic",
+              "routing_new": "indeterminate",
+              "tombstone_outcome": "ineffective",
+              "tombstone_effective": "no",
+              "tombstone_causes": [
+                "key_bytes_changed",
+                "tombstone_keyless"
+              ],
+              "chance_effective": 0.0,
+              "compacted_old_value_survives": true,
+              "tombstone_compaction": {
+                "old_value_survives": true,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 1,
+                "dropped_superseded": 0,
+                "dropped_tombstones": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 3,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "update_outcome": "stranded",
+              "update_causes": [
+                "key_bytes_changed",
+                "keyless_update"
+              ],
+              "update_old_value_survives": true,
+              "update_compaction": {
+                "old_value_survives": true,
+                "new_value_retained": false,
+                "dropped_keyless": 1,
+                "dropped_superseded": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 3,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "new tombstone has a null key; the cleaner drops keyless records, so the keyed old value survives compaction",
+              "update_explanation": "new update has a null key and is dropped by compaction; the keyed old value survives",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "keyed-to-keyless-tombstone",
+            "description": "The old producer writes keyed customer records; the replacement emits a null key (for example, it drops the key when value is null). Kafka's log cleaner discards keyless records, so the keyless tombstone cannot delete the keyed record in any partition.",
+            "topic": "customers",
+            "old": {
+              "producer": "old keyed producer",
+              "partitioner": "kafkajs.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "new": {
+              "producer": "new producer that drops keys on deletes",
+              "partitioner": "kafkajs.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "null"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "customer-42",
+                "value": "customer-42"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "librdkafka-empty-key-consistent-random-to-murmur2-random.json",
+      "report": {
+        "name": "librdkafka-empty-key-consistent-random-to-murmur2-random",
+        "description": "librdkafka issue #4510: a producer using the librdkafka default (consistent_random) sends zero-length non-null keys to random partitions, while murmur2_random hashes the same empty bytes deterministically (and randomizes only NULL keys). After switching partitioners, empty-key tombstones only reach the old record's partition by chance.",
+        "topic": "signups",
+        "old": {
+          "producer": "librdkafka 2.16.0 default (consistent_random)",
+          "partitioner": "librdkafka.consistent_random",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "empty"
+          },
+          "encoder_description": "empty"
+        },
+        "new": {
+          "producer": "librdkafka 2.16.0 murmur2_random",
+          "partitioner": "librdkafka.murmur2_random",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "empty"
+          },
+          "encoder_description": "empty"
+        },
+        "partitioners": [
+          {
+            "impl": "librdkafka.consistent_random",
+            "label": "librdkafka 2.16.0 consistent_random (librdkafka default: CRC32)",
+            "upstream": "rd_kafka_msg_partitioner_consistent_random in librdkafka",
+            "backend": "native",
+            "null_key": "indeterminate (random)",
+            "empty_key": "indeterminate (random)",
+            "driver": {
+              "backend": "librdkafka",
+              "version": "2.16.0"
+            }
+          },
+          {
+            "impl": "librdkafka.murmur2_random",
+            "label": "librdkafka 2.16.0 murmur2_random (Confluent-recommended Java-compatible setting)",
+            "upstream": "rd_kafka_msg_partitioner_murmur2_random in librdkafka",
+            "backend": "native",
+            "null_key": "indeterminate (random)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "librdkafka",
+              "version": "2.16.0"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 1,
+          "hazards": 1,
+          "bytes_identical": 1,
+          "bytes_differ": 0,
+          "routing_deterministic": 0,
+          "routing_indeterminate": 1,
+          "tombstone_effective": 0,
+          "tombstone_ineffective": 0,
+          "tombstone_indeterminate": 1,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 0,
+          "update_stranded": 0,
+          "update_indeterminate": 1,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "nondeterministic_routing": 1
+          },
+          "verdict": "indeterminate"
+        },
+        "verdict": "indeterminate",
+        "keys": [
+          {
+            "id": "empty-key",
+            "value_preview": "null",
+            "old_key_hex": "",
+            "new_key_hex": "",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": null,
+            "new_partition": 3,
+            "old_partitions": 6,
+            "new_partitions": 6,
+            "routing_old": "indeterminate",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "indeterminate",
+            "tombstone_effective": "indeterminate",
+            "tombstone_causes": [
+              "nondeterministic_routing"
+            ],
+            "chance_effective": 0.16666666666666666,
+            "compacted_old_value_survives": null,
+            "tombstone_compaction": null,
+            "update_outcome": "indeterminate",
+            "update_causes": [
+              "nondeterministic_routing"
+            ],
+            "update_old_value_survives": null,
+            "update_compaction": null,
+            "explanation": "key bytes are identical but routing is nondeterministic (old librdkafka.consistent_random routes zero-length keys nondeterministically (6 partitions)); the tombstone only lands on the old record's partition by chance",
+            "update_explanation": "key bytes are identical but routing is nondeterministic; the update reaches the old record's partition only by chance",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "indeterminate",
+          "keys": [
+            {
+              "id": "empty-key",
+              "value_preview": "null",
+              "old_key_hex": "",
+              "new_key_hex": "",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": null,
+              "new_partition": 3,
+              "old_partitions": 6,
+              "new_partitions": 6,
+              "routing_old": "indeterminate",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "indeterminate",
+              "tombstone_effective": "indeterminate",
+              "tombstone_causes": [
+                "nondeterministic_routing"
+              ],
+              "chance_effective": 0.16666666666666666,
+              "compacted_old_value_survives": null,
+              "tombstone_compaction": null,
+              "update_outcome": "indeterminate",
+              "update_causes": [
+                "nondeterministic_routing"
+              ],
+              "update_old_value_survives": null,
+              "update_compaction": null,
+              "explanation": "key bytes are identical but routing is nondeterministic (old librdkafka.consistent_random routes zero-length keys nondeterministically (6 partitions)); the tombstone only lands on the old record's partition by chance",
+              "update_explanation": "key bytes are identical but routing is nondeterministic; the update reaches the old record's partition only by chance",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "librdkafka-empty-key-consistent-random-to-murmur2-random",
+            "description": "librdkafka issue #4510: a producer using the librdkafka default (consistent_random) sends zero-length non-null keys to random partitions, while murmur2_random hashes the same empty bytes deterministically (and randomizes only NULL keys). After switching partitioners, empty-key tombstones only reach the old record's partition by chance.",
+            "topic": "signups",
+            "old": {
+              "producer": "librdkafka 2.16.0 default (consistent_random)",
+              "partitioner": "librdkafka.consistent_random",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "empty"
+              }
+            },
+            "new": {
+              "producer": "librdkafka 2.16.0 murmur2_random",
+              "partitioner": "librdkafka.murmur2_random",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "empty"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "empty-key",
+                "value": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "partition-count-6-to-12.json",
+      "report": {
+        "name": "partition-count-6-to-12",
+        "description": "Same producer and key bytes, but the topic is recreated/expanded from 6 to 12 partitions during a migration. murmur2(toPositive) % n moves keys whose partition is >= 6 to a different partition, so tombstones written after the change strand records in the old partitions.",
+        "topic": "customers",
+        "old": {
+          "producer": "Apache Kafka Java client 3.9.2",
+          "partitioner": "java.default",
+          "partitions": 6,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "new": {
+          "producer": "Apache Kafka Java client 3.9.2",
+          "partitioner": "java.default",
+          "partitions": 12,
+          "encoder": {
+            "encoding": "utf8"
+          },
+          "encoder_description": "utf8"
+        },
+        "partitioners": [
+          {
+            "impl": "java.default",
+            "label": "Apache Kafka Java client 3.9.2 DefaultPartitioner (keyed path)",
+            "upstream": "org.apache.kafka.clients.producer.internals.BuiltInPartitioner.partitionForKey",
+            "backend": "java",
+            "null_key": "indeterminate (sticky partition cache)",
+            "empty_key": "murmur2(empty) % n",
+            "driver": {
+              "backend": "java",
+              "jdk": "21.0.13.1",
+              "kafka_clients": "3.9.2"
+            }
+          }
+        ],
+        "summary": {
+          "keys": 1,
+          "hazards": 1,
+          "bytes_identical": 1,
+          "bytes_differ": 0,
+          "routing_deterministic": 1,
+          "routing_indeterminate": 0,
+          "tombstone_effective": 0,
+          "tombstone_ineffective": 1,
+          "tombstone_indeterminate": 0,
+          "tombstone_not_applicable": 0,
+          "update_superseded": 0,
+          "update_stranded": 1,
+          "update_indeterminate": 0,
+          "update_not_applicable": 0,
+          "cause_counts": {
+            "partition_count_changed": 1
+          },
+          "verdict": "hazard"
+        },
+        "verdict": "hazard",
+        "keys": [
+          {
+            "id": "customer-42",
+            "value_preview": "customer-42",
+            "old_key_hex": "637573746f6d65722d3432",
+            "new_key_hex": "637573746f6d65722d3432",
+            "old_keyless": false,
+            "new_keyless": false,
+            "key_bytes_equal": true,
+            "old_partition": 3,
+            "new_partition": 9,
+            "old_partitions": 6,
+            "new_partitions": 12,
+            "routing_old": "deterministic",
+            "routing_new": "deterministic",
+            "tombstone_outcome": "ineffective",
+            "tombstone_effective": "no",
+            "tombstone_causes": [
+              "partition_count_changed"
+            ],
+            "chance_effective": 0.0,
+            "compacted_old_value_survives": true,
+            "tombstone_compaction": {
+              "old_value_survives": true,
+              "tombstone_retained_after_delete_retention": false,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "dropped_tombstones": 1,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "update_outcome": "stranded",
+            "update_causes": [
+              "partition_count_changed"
+            ],
+            "update_old_value_survives": true,
+            "update_compaction": {
+              "old_value_survives": true,
+              "new_value_retained": true,
+              "dropped_keyless": 0,
+              "dropped_superseded": 0,
+              "remaining": [
+                {
+                  "offset": 0,
+                  "partition": 3,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "old-value",
+                  "tombstone": false
+                },
+                {
+                  "offset": 1,
+                  "partition": 9,
+                  "key_hex": "637573746f6d65722d3432",
+                  "value": "new-value",
+                  "tombstone": false
+                }
+              ]
+            },
+            "explanation": "partition count changed (6 -> 12) with the same key bytes and partitioner java.default: old partition 3, new partition 9; the tombstone lands in a different partition",
+            "update_explanation": "same key bytes route to different partitions (old 3, new 9); compaction keeps the old value in one partition and the new value in the other",
+            "hazard": true
+          }
+        ],
+        "minimized": {
+          "verdict": "hazard",
+          "keys": [
+            {
+              "id": "customer-42",
+              "value_preview": "customer-42",
+              "old_key_hex": "637573746f6d65722d3432",
+              "new_key_hex": "637573746f6d65722d3432",
+              "old_keyless": false,
+              "new_keyless": false,
+              "key_bytes_equal": true,
+              "old_partition": 3,
+              "new_partition": 9,
+              "old_partitions": 6,
+              "new_partitions": 12,
+              "routing_old": "deterministic",
+              "routing_new": "deterministic",
+              "tombstone_outcome": "ineffective",
+              "tombstone_effective": "no",
+              "tombstone_causes": [
+                "partition_count_changed"
+              ],
+              "chance_effective": 0.0,
+              "compacted_old_value_survives": true,
+              "tombstone_compaction": {
+                "old_value_survives": true,
+                "tombstone_retained_after_delete_retention": false,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "dropped_tombstones": 1,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 3,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "update_outcome": "stranded",
+              "update_causes": [
+                "partition_count_changed"
+              ],
+              "update_old_value_survives": true,
+              "update_compaction": {
+                "old_value_survives": true,
+                "new_value_retained": true,
+                "dropped_keyless": 0,
+                "dropped_superseded": 0,
+                "remaining": [
+                  {
+                    "offset": 0,
+                    "partition": 3,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "old-value",
+                    "tombstone": false
+                  },
+                  {
+                    "offset": 1,
+                    "partition": 9,
+                    "key_hex": "637573746f6d65722d3432",
+                    "value": "new-value",
+                    "tombstone": false
+                  }
+                ]
+              },
+              "explanation": "partition count changed (6 -> 12) with the same key bytes and partitioner java.default: old partition 3, new partition 9; the tombstone lands in a different partition",
+              "update_explanation": "same key bytes route to different partitions (old 3, new 9); compaction keeps the old value in one partition and the new value in the other",
+              "hazard": true
+            }
+          ],
+          "config": {
+            "name": "partition-count-6-to-12",
+            "description": "Same producer and key bytes, but the topic is recreated/expanded from 6 to 12 partitions during a migration. murmur2(toPositive) % n moves keys whose partition is >= 6 to a different partition, so tombstones written after the change strand records in the old partitions.",
+            "topic": "customers",
+            "old": {
+              "producer": "Apache Kafka Java client 3.9.2",
+              "partitioner": "java.default",
+              "partitions": 6,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "new": {
+              "producer": "Apache Kafka Java client 3.9.2",
+              "partitioner": "java.default",
+              "partitions": 12,
+              "encoder": {
+                "encoding": "utf8"
+              }
+            },
+            "schemas": {},
+            "keys": [
+              {
+                "id": "customer-42",
+                "value": "customer-42"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

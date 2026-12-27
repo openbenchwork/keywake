@@ -1,0 +1,89 @@
+{
+  "name": "avro-schema-id-bump",
+  "description": "Same logical key and same Avro record schema, but the schema is re-registered under a new local schema ID (for example a new subject or registry). Confluent wire format prefixes every key with 0x00 + schema ID, so the serialized key bytes change while the schema compatibility check still passes; tombstones no longer match old keys.",
+  "topic": "customers",
+  "old": {
+    "producer": "Confluent-style Avro producer, schema ID 1001",
+    "partitioner": "java.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "avro",
+      "schema_id": 1001
+    }
+  },
+  "new": {
+    "producer": "Confluent-style Avro producer, schema ID 1002",
+    "partitioner": "java.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "avro",
+      "schema_id": 1002
+    }
+  },
+  "schemas": {
+    "1001": {
+      "type": "record",
+      "name": "CustomerKey",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ]
+    },
+    "1002": {
+      "type": "record",
+      "name": "CustomerKey",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ]
+    },
+    "1099": {
+      "type": "record",
+      "name": "UnusedSchema",
+      "fields": [
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "keys": [
+    {
+      "id": "customer-42",
+      "value": {
+        "id": "customer-42"
+      }
+    }
+  ],
+  "expected": {
+    "verdict": "hazard",
+    "keys": [
+      {
+        "id": "customer-42",
+        "old_key_hex": "00000003e916637573746f6d65722d3432",
+        "new_key_hex": "00000003ea16637573746f6d65722d3432",
+        "key_bytes_equal": false,
+        "old_partition": 3,
+        "new_partition": 2,
+        "tombstone_outcome": "ineffective",
+        "tombstone_causes": [
+          "key_bytes_changed"
+        ],
+        "update_outcome": "stranded",
+        "update_causes": [
+          "key_bytes_changed"
+        ],
+        "compacted_old_value_survives": true
+      }
+    ],
+    "minimized_schema_ids": [
+      "1001",
+      "1002"
+    ]
+  }
+}

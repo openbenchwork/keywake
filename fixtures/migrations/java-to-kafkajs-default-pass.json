@@ -1,0 +1,68 @@
+{
+  "name": "java-to-kafkajs-default-pass",
+  "description": "Control fixture: moving from the Java producer to KafkaJS 2.2.4 DefaultPartitioner with unchanged UTF-8 keys keeps both key bytes and partitions identical, so tombstones and updates supersede correctly.",
+  "topic": "customers",
+  "old": {
+    "producer": "Apache Kafka Java client 3.9.2",
+    "partitioner": "java.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "new": {
+    "producer": "kafkajs 2.2.4 (DefaultPartitioner)",
+    "partitioner": "kafkajs.default",
+    "partitions": 6,
+    "encoder": {
+      "encoding": "utf8"
+    }
+  },
+  "keys": [
+    {
+      "id": "my_key_1",
+      "value": "my_key_1"
+    },
+    {
+      "id": "my_key_2",
+      "value": "my_key_2"
+    },
+    {
+      "id": "my_key_3",
+      "value": "my_key_3"
+    },
+    {
+      "id": "my_key_4",
+      "value": "my_key_4"
+    },
+    {
+      "id": "customer-42",
+      "value": "customer-42"
+    },
+    {
+      "id": "empty-key",
+      "value": ""
+    },
+    {
+      "id": "utf8-é-42",
+      "value": "cust-é-42"
+    }
+  ],
+  "expected": {
+    "verdict": "pass",
+    "summary": {
+      "keys": 7,
+      "hazards": 0,
+      "tombstone_effective": 7,
+      "update_superseded": 7
+    },
+    "keys": [
+      {
+        "id": "empty-key",
+        "old_partition": 3,
+        "new_partition": 3,
+        "tombstone_outcome": "effective"
+      }
+    ]
+  }
+}
