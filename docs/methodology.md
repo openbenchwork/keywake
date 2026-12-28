@@ -168,9 +168,10 @@ Outputs:
 
 ## 10. Tests and CI
 
-- **Offline (`-m "not live"`, 138 tests)**: hashing vectors, encoders, Avro encoding vs `fastavro`, compaction model, config validation, migration logic with `ref.*` partitioners, minimizer, reports/CLI, and structural/offline validation of every checked-in fixture and vector.
+- **Offline (`-m "not live"`, 143 tests)**: hashing vectors, encoders, Avro encoding vs `fastavro`, compaction model, config validation, migration logic with `ref.*` partitioners, minimizer, reports/CLI, structural/offline validation of every checked-in fixture and vector, and gate freshness/tamper/missing tests (`tests/test_gate.py`).
 - **Live (`-m live`, 51 tests)**: version pins, Java/KafkaJS/librdkafka/kafka-python hashes and partitions against references, KafkaJS 2.0 migration reproduction and mismatch counts, librdkafka #4510 reproduction, null/empty probes, all reference vectors (1,057 checks), every fixture's `expected` block, minimized-fixture regeneration, `<5 s` cold CLI check of the minimal KafkaJS fixture, and cross-language agreement over a 1,800-key mixed corpus at 7 and 12 partitions.
-- **CI** (`.github/workflows/ci.yml`, `ubuntu-latest`): `unit` runs ruff and offline tests; `live` restores/builds the pinned runtime, runs the full suite, then regenerates the vectors and reports and asserts `git diff --exit-code` over the checked-in evidence. No secrets, brokers or paid services are used.
+- **Gate** (`GATE.md`, `experiments/check_gate.py`, `reports/gate.json`, 194 total tests): recomputes proposal batch-02 §2 success criteria S1–S5 and local kill checks K1–K3 from checked-in evidence; 1,813 offline reference-vector recomputation checks plus SHA-256 evidence hashes; fails closed on missing/malformed evidence and detects stale/tampered gate files. S5 re-measures the cold CLI live, so `--check` runs in the `live` CI job.
+- **CI** (`.github/workflows/ci.yml`, `ubuntu-latest`): `unit` runs ruff and offline tests (including `tests/test_gate.py`); `live` restores/builds the pinned runtime, runs gate freshness (`check_gate.py --check`), runs the full suite, then regenerates the vectors and reports and asserts `git diff --exit-code` over the checked-in evidence. No secrets, brokers or paid services are used.
 
 ## 11. Prior art, honesty notes and what was not run
 
@@ -186,6 +187,6 @@ Prior-art sources and their relationship to keywake's results:
 | HeyUtils / codezup partition calculators | Single-key inspection and Murmur2/CRC32 routing; no migration or compaction workflow. |
 | hellpuffyt/partitionproof | Post-hoc analysis of exported topic keys/partitions (identifies partitioner, split keys, partition-count movement); no serialization comparison, compaction model, multi-client upstream execution or minimized migration fixtures. |
 
-**What was run:** pinned Node/KafkaJS, JDK/kafka-clients, librdkafka (from source) and kafka-python partitioner code; 6.3 M benchmark routing decisions; 1,057 vector checks; 9 live fixture evaluations; edge-case probes; fastavro cross-checks; compaction model assertions.
+**What was run:** pinned Node/KafkaJS, JDK/kafka-clients, librdkafka (from source) and kafka-python partitioner code; 6.3 M benchmark routing decisions; 1,057 live vector checks plus 1,813 offline gate recomputation checks; 9 live fixture evaluations; edge-case probes; fastavro cross-checks; compaction model assertions; gate freshness/tamper/missing tests.
 
 **What was not run:** no Kafka broker, no real log cleaner, no Schema Registry server, no Java `KafkaProducer` network/sticky-batch execution, no Protobuf/JSON Schema serializers, no Kafka Connect converters, no custom/user-defined partitioners, no production data. The prior-art search was bounded (targeted web/GitHub searches and reading the cited sources/issues), not a systematic review. No upstream issues or pull requests were filed.

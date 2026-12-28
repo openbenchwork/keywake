@@ -130,8 +130,8 @@ Keywake stands on well-documented prior art:
 | Exercise 100,000 deterministic keys across ≥ 8 partition counts | **Met**: 100,000 keys × 9 partition counts × 7 implementations = 6.3 M routing decisions (`benchmark_100k.*`). |
 | Reproduce documented KafkaJS migration and librdkafka edge cases | **Met**: KafkaJS legacy vs default mismatch rates and fixture; librdkafka #4510 empty/null distinction reproduced live with probes. |
 | Demonstrate ≥ 3 independent causes of ineffective tombstones | **Met**: four provably ineffective causes (`partitioner_changed`, `partition_count_changed`, `key_bytes_changed`, `tombstone_keyless`), plus `nondeterministic_routing` (indeterminate) and `old_key_keyless` (n/a). |
-| Match upstream deterministic partition results on every reference vector | **Met**: 1,057 checks pass, including the Confluent table and KafkaJS/crc32/fnv1a vectors. |
-| Minimal failing migration fixture in < 5 s after startup | **Met**: ~0.1 s cold CLI on the host; `< 5 s` asserted in the live test suite. |
+| Match upstream deterministic partition results on every reference vector | **Met**: 1,057 live checks pass including the Confluent table and KafkaJS/crc32/fnv1a vectors; 1,813/1,813 offline gate recomputation checks also pass (`reports/gate.json`). |
+| Minimal failing migration fixture in < 5 s after startup | **Met**: ~0.1–0.3 s cold CLI on the host (gate S5 records the latest measurement); `< 5 s` asserted in the live test suite and gate. |
 | Kill: existing tooling already compares actual implementations and compacted outcomes | **Not triggered** in bounded search; `partitionproof` is adjacent (post-hoc split-key detection) but does not compare serialized key identity or model compaction. |
 | Kill: findings collapse into CRC32 vs murmur2 | **Not triggered**: KafkaJS-legacy, schema-ID/int-width byte drift, partition-count change, keyless tombstones and nondeterministic null/empty routing are distinct causes. |
 | Kill: serializer behaviour cannot be reproduced without external infrastructure | **Not triggered**: UTF-8, raw bytes, fixed-width ints and Avro/Confluent framing are reproduced offline and validated against `fastavro` and the published table. |
@@ -152,8 +152,9 @@ Keywake stands on well-documented prior art:
 ```bash
 uv sync --extra dev
 scripts/setup_runtime.sh
-uv run pytest -q                       # 189 tests: 138 offline + 51 live
-uv run keywake verify-vectors          # 1,057 checks
+uv run pytest -q                       # 194 tests: 143 offline + 51 live
+uv run keywake verify-vectors          # 1,057 live checks
+uv run python experiments/check_gate.py --check  # retroactive gate freshness
 uv run python experiments/run_all.py   # regenerates fixtures/vectors and reports/*
 ```
 

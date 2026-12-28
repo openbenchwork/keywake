@@ -20,8 +20,9 @@ First public release: offline Kafka producer-migration checker for serialized ke
 - **CLI**: `encode`, `hash`, `partition`, `check` (text/JSON/CSV/Markdown, exit codes 0/1/2), `verify-vectors`, `drivers`; `--runtime` / `KEYWAKE_RUNTIME` override.
 - **Fixtures**: 9 migration fixtures (8 failing/minimized or multi-key; 1 passing control) covering KafkaJS 2.0 legacy→default, Java→librdkafka default CRC32, partition-count 6→12, Avro schema-ID bump, int32→int64 width change, keyed→keyless tombstone, and librdkafka #4510 empty-key `consistent_random`→`murmur2_random`; 30 recorded reference vectors plus the published Confluent 6-partition table (with signed vs `toPositive` murmur2 distinction).
 - **Evidence**: 100,000-key benchmark over 9 partition counts × 7 implementations (6.3 M routing decisions; JSON/CSV/Markdown), live fixture results, null/empty-key edge-case study with 64-call probes, and `reports/findings.md` with prior-art and novelty limits.
-- **Tests**: 138 offline + 51 live (189 total, zero skips with runtime); fastavro cross-validation of the Avro encoder; offline validation of checked-in fixtures/vectors; `<5 s` cold-CLI minimal-fixture assertion.
-- **CI**: GitHub Actions `unit` (offline tests + ruff) and `live` (pinned runtime cache/build, full tests, regenerate vectors/reports and assert `git diff --exit-code`).
+- **Tests**: 143 offline + 51 live (194 total, zero skips with runtime); fastavro cross-validation of the Avro encoder; offline validation of checked-in fixtures/vectors; `<5 s` cold-CLI minimal-fixture assertion; gate freshness/tamper/missing tests in `tests/test_gate.py`.
+- **Retroactive gate** (`GATE.md`, `experiments/check_gate.py`, `reports/gate.json`): local measurable parts of proposal batch-02 §2 success/kill criteria (external maintainer/adoption clauses excluded; thresholds unchanged). `check_gate.py` recomputes S1–S5 and K1–K3 from checked-in evidence SHA-256 hashes and live S5 cold-CLI timing, fails closed on missing/malformed evidence, and `--check` rejects stale/tampered evidence or gate results.
+- **CI**: GitHub Actions `unit` (offline tests incl. gate tests + ruff) and `live` (pinned runtime cache/build, `check_gate.py --check` gate freshness, full tests, regenerate vectors/reports and assert `git diff --exit-code`).
 
 ### Findings (summary)
 
@@ -30,6 +31,12 @@ First public release: offline Kafka producer-migration checker for serialized ke
 - librdkafka default `consistent_random` (CRC32) vs Java moved 91.59 % of keys at 12 partitions; `murmur2_random` moved none.
 - librdkafka #4510 reproduced on 2.16.0: `consistent_random` randomizes zero-length non-null keys; `murmur2_random`/`murmur2` hash them deterministically and `murmur2_random` randomizes only `NULL` keys.
 - Four provably ineffective tombstone causes demonstrated by minimized fixtures (partitioner changed, partition count changed, serialized key bytes changed, keyless tombstone), plus indeterminate nondeterministic routing.
+
+### Retroactive gate result (2026-12-28)
+
+- `gate_passed: true`, `kill_triggered: false`, no fail-closed errors (`reports/gate.json`).
+- Observed vs thresholds: 100,000 keys × 9 partition counts (≥100,000 × ≥8); KafkaJS legacy 91,634/100,000 mismatches at n=12 and librdkafka #4510 edge case reproduced; 4 independent ineffective-tombstone causes (≥3); 1,813/1,813 offline reference-vector recomputation checks pass (plus 1,057 live `verify-vectors` checks); minimal failing KafkaJS fixture cold CLI well under 5 s (latest measurement recorded in `reports/gate.json`).
+- Kill criteria K1–K3 not triggered: checked-in prior-art review documents adjacent-tool gaps; findings span causes beyond CRC32-vs-Murmur2; Avro serializer bytes are reproduced offline. Caveats: no broker/real log cleaner, bounded prior-art review, and S4 offline recomputation is paired with live `verify-vectors` in CI.
 
 ### Prior art and limitations
 

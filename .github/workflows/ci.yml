@@ -59,7 +59,9 @@ jobs:
         run: uv run keywake drivers
       - name: Verify reference vectors
         run: uv run keywake verify-vectors
-      - name: Run all tests (offline + live)
+      - name: Gate freshness (recompute evidence hashes/criteria + live S5 timing)
+        run: uv run python experiments/check_gate.py --check
+      - name: Run all tests (offline + live, including gate freshness/tamper/missing tests)
         run: uv run pytest -q
       - name: Regenerate fixtures and reports and assert they are reproducible
         run: |

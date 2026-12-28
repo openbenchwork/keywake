@@ -1,0 +1,226 @@
+{
+  "format": "keywake-gate-v1",
+  "tool": {
+    "name": "keywake",
+    "version": "0.1.0"
+  },
+  "proposal": {
+    "path": "proposals/batch-02-codex.md",
+    "section": "§2 Keywake — Success and kill criteria",
+    "proposal_lines": "165-179"
+  },
+  "criteria": [
+    {
+      "id": "S1_100k_keys_8_partition_counts",
+      "description": "Exercise 100,000 deterministic keys across at least eight partition counts (proposal §2).",
+      "threshold": "keys >= 100000 AND distinct partition_counts >= 8 AND corpus_total == keys AND every implementation x partition_count grid cell has a result row AND every row reports deterministic_results == keys",
+      "observed": {
+        "keys": 100000,
+        "distinct_partition_counts": 9,
+        "partition_counts": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          12,
+          24,
+          48,
+          256
+        ],
+        "corpus_total": 100000,
+        "implementations": 7,
+        "result_rows": 63,
+        "deterministic_result_rows": 63,
+        "expected_grid_cells": 63,
+        "covered_grid_cells": 63
+      },
+      "passed": true
+    },
+    {
+      "id": "S2_documented_client_edge_cases",
+      "description": "Reproduce the documented KafkaJS migration and librdkafka edge cases (proposal §2).",
+      "threshold": "kafkajs-2.0-legacy-to-default fixture is hazard with >=1 identical-bytes ineffective partitioner_changed tombstone AND benchmark kafkajs.legacy mismatch rate vs java.default at n=12 is > 0; librdkafka edge_cases show consistent_random empty key indeterminate+varied, murmur2_random empty key deterministic+stable, both null keys indeterminate+varied, AND the empty-key migration fixture is indeterminate/nondeterministic_routing",
+      "observed": {
+        "kafkajs_fixture": {
+          "fixture": "kafkajs-2.0-legacy-to-default.json",
+          "verdict": "hazard",
+          "same_bytes_ineffective_partitioner_changed_keys": 1
+        },
+        "kafkajs_legacy_benchmark_n12": {
+          "mismatches": 91634,
+          "keys": 100000,
+          "rate": 0.91634
+        },
+        "librdkafka_edge_cases": {
+          "consistent_random_empty_key": null,
+          "consistent_random_empty_key_varied": true,
+          "consistent_random_null_key": null,
+          "consistent_random_null_key_varied": true,
+          "murmur2_random_empty_key": 3,
+          "murmur2_random_empty_key_varied": false,
+          "murmur2_random_null_key": null,
+          "murmur2_random_null_key_varied": true
+        },
+        "librdkafka_empty_key_fixture": {
+          "verdict": "indeterminate",
+          "indeterminate_identical_bytes_keys": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "S3_three_independent_tombstone_causes",
+      "description": "Demonstrate at least three independent causes of ineffective tombstones (proposal §2).",
+      "threshold": "at least 3 distinct tombstone_causes labels on keys with tombstone_outcome == 'ineffective' in live fixture_results reports, each backed by a key whose compacted old value survives (compacted_old_value_survives == true and tombstone_compaction.old_value_survives == true)",
+      "observed": {
+        "independent_causes": 4,
+        "causes": [
+          "key_bytes_changed",
+          "partition_count_changed",
+          "partitioner_changed",
+          "tombstone_keyless"
+        ],
+        "fixtures_by_cause": {
+          "key_bytes_changed": [
+            "avro-schema-id-bump.json",
+            "int-width-change.json",
+            "keyed-to-keyless-tombstone.json"
+          ],
+          "partition_count_changed": [
+            "partition-count-6-to-12.json"
+          ],
+          "partitioner_changed": [
+            "java-default-to-librdkafka-default.json",
+            "kafkajs-2.0-legacy-to-default.json",
+            "kafkajs-2.0-upgrade-service.json"
+          ],
+          "tombstone_keyless": [
+            "keyed-to-keyless-tombstone.json"
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "S4_reference_vectors_match",
+      "description": "Match upstream deterministic partition results on every reference vector (proposal §2).",
+      "threshold": "confluent_rows >= 4 AND recorded_vectors >= 25 AND >= 2 partition counts AND zero mismatches when recomputing key bytes, hashes, crc32/fnv1a, Confluent table values and every deterministic implementation's recorded partition for every vector",
+      "observed": {
+        "confluent_rows": 4,
+        "recorded_vectors": 30,
+        "partition_counts": [
+          6,
+          12
+        ],
+        "checks_total": 1813,
+        "checks_passed": 1813,
+        "mismatches": 0,
+        "sample_mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "id": "S5_minimal_fixture_under_5s",
+      "description": "Produce a minimal failing migration fixture in under five seconds after startup (proposal §2).",
+      "threshold": "fixture_results contains a minimal failing fixture (minimized_keys == 1, verdict hazard) AND a fresh cold CLI process evaluating kafkajs-2.0-legacy-to-default.json exits 1, reports hazard with cause partitioner_changed, minimized_keys == 1, and completes in < 5.0 s",
+      "observed": {
+        "fixture": "kafkajs-2.0-legacy-to-default.json",
+        "fixture_results_verdict": "hazard",
+        "fixture_results_minimized_keys": 1,
+        "minimized_failing_fixtures": 8,
+        "cold_cli_returncode": 1,
+        "cold_cli_verdict": "hazard",
+        "cold_cli_causes": [
+          "partitioner_changed"
+        ],
+        "cold_cli_minimized_keys": 1,
+        "elapsed_seconds": 0.103,
+        "threshold_seconds": 5.0
+      },
+      "passed": true
+    }
+  ],
+  "kill_criteria": [
+    {
+      "id": "K1_existing_tool_covers_workflow",
+      "description": "Kill if existing tooling already compares actual producer implementations and compacted outcomes (proposal §2).",
+      "observed": {
+        "prior_art_section_present": true,
+        "prior_art_entries": 7,
+        "documents_adjacent_tool_gap": true,
+        "local_detection": "checked-in prior-art review must list >=3 sources and explicitly state adjacent tools do not cover compaction/upstream implementation comparison; missing or thin evidence triggers the kill criterion conservatively"
+      },
+      "triggered": false
+    },
+    {
+      "id": "K2_findings_collapse_to_crc32_murmur2",
+      "description": "Kill if all useful findings collapse into the familiar CRC32-versus-Murmur2 distinction (proposal §2).",
+      "observed": {
+        "ineffective_causes": [
+          "key_bytes_changed",
+          "partition_count_changed",
+          "partitioner_changed",
+          "tombstone_keyless"
+        ],
+        "causes_beyond_partitioner_changed": [
+          "key_bytes_changed",
+          "partition_count_changed",
+          "tombstone_keyless"
+        ],
+        "kafkajs_legacy_mismatch_rate_n12": 0.91634,
+        "librdkafka_4510_reproduced": true
+      },
+      "triggered": false
+    },
+    {
+      "id": "K3_serializer_needs_external_infrastructure",
+      "description": "Kill if serializer behaviour cannot be reproduced accurately without external infrastructure (proposal §2).",
+      "observed": {
+        "avro_reference_vectors": 2,
+        "avro_reference_vectors_reproduced_offline": 2,
+        "avro_schema_id_fixture_keys": 1,
+        "avro_schema_id_fixture_keys_reproduced_offline": 1,
+        "external_infrastructure_used": false
+      },
+      "triggered": false
+    }
+  ],
+  "all_success_passed": true,
+  "kill_triggered": false,
+  "gate_passed": true,
+  "fail_closed": true,
+  "fail_closed_triggered": false,
+  "errors": [],
+  "flags": {
+    "evidence_complete": true,
+    "all_success_passed": true,
+    "kill_triggered": false,
+    "fail_closed_policy": true,
+    "fail_closed_triggered": false,
+    "maintainer_or_adoption_clauses_in_gate": false,
+    "external_adoption_required": false,
+    "local_evidence_only": true,
+    "runtime_required_for_s5_timing": true
+  },
+  "evidence": {
+    "algorithm": "sha256",
+    "files": {
+      "fixtures/migrations/avro-schema-id-bump.json": "2f88027e28b6feda4a58c142984cb70a6392aa212f3546c2f26b5b6d3925b242",
+      "fixtures/migrations/int-width-change.json": "c385c1c81253bbc6c1866ab2b776adfe416a79f45344b650fb753fe6d498360a",
+      "fixtures/migrations/java-default-to-librdkafka-default.json": "62f0e1e81a2ab56b03c14770a46715c3ac1d77538a425a297d8faaf97ee2bf9d",
+      "fixtures/migrations/java-to-kafkajs-default-pass.json": "45c52cb093dc7d6678a2e45288faa1c8a9188090f966fe16bccb9098dc89c6c0",
+      "fixtures/migrations/kafkajs-2.0-legacy-to-default.json": "e20f6f22b0389c104196dc0ce126e448965bc9e5a948fc6e49af444b4eadf987",
+      "fixtures/migrations/kafkajs-2.0-upgrade-service.json": "825e953d1ca3476676472841987b3a72e4a5387fe02d1d7704ca0ce5608fc175",
+      "fixtures/migrations/keyed-to-keyless-tombstone.json": "84f64eb5faa47ff58aff2e84b09e6a3560c962eca7ea8a928ec56bcaf244cfa7",
+      "fixtures/migrations/librdkafka-empty-key-consistent-random-to-murmur2-random.json": "ae19f833455a36499c55c3ea33a3a3281df58682a731123784ed117bb5d87945",
+      "fixtures/migrations/partition-count-6-to-12.json": "d6b1cd60e6273b9da077ef678415bb2f9103aa4b4e721235c386584aeb2ab696",
+      "fixtures/vectors/reference_vectors.json": "f2fe6035e75d26d8de824c6565dc728602cde8ab2b2ef0405ac8893ac7ef15be",
+      "reports/benchmark_100k.json": "b697963b6b8bf91db9a52c9039a74a67955d41f190d9ef101bea9d5206dbd123",
+      "reports/edge_cases.json": "612e42a7caddc11249c57c956e9b6f623497474af9c85f114a41533d7ab35e24",
+      "reports/findings.md": "1021140a26d9104122b71ce6655e8c9fa0d45a761efeedd900018b79a98bf81a",
+      "reports/fixture_results.json": "532eeb55457fe109a70d4c010cc4fb0d876f163047120c29140954826f53acb4"
+    },
+    "missing": []
+  }
+}
